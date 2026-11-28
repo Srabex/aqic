@@ -26,7 +26,7 @@ h3{font-size:22px;font-weight:600}
 
 .barra{position:sticky;top:0;z-index:20;background:#fff;color:var(--tinta);border-bottom:3px solid var(--naranja);box-shadow:0 2px 12px rgba(0,0,0,.06)}
 .barra-in{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:24px}
-.marca img{width:200px;height:auto}
+.marca img{width:230px;height:auto}
 .menu{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
 .menu a{text-decoration:none;opacity:.88}
 .menu a:hover{opacity:1;color:var(--naranja)}
@@ -54,6 +54,7 @@ h3{font-size:22px;font-weight:600}
 
 #equipos{background:var(--husq);color:#fff;border-top:4px solid var(--husqnar)}
 #equipos .cab p{color:#c9d3e6}
+#equipos .cab .husq-marca{color:var(--husq)}
 .husq-marca{display:inline-flex;align-items:center;gap:10px;background:#fff;padding:8px 14px;border-radius:3px;margin-bottom:16px;color:var(--husq);font-weight:700;font-size:14px}
 .husq-marca img{width:120px}
 .equipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
