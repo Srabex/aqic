@@ -33,7 +33,7 @@
   const mas = document.getElementById("mas");
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
-  const categorias = ["Todos", ...new Set(CAT.map((e) => e.c))];
+  const categorias = ["Todos", "Herramientas diamantadas", ...new Set(CAT.map((e) => e.c).filter((c) => c !== "Herramientas diamantadas"))];
   let cat = "Todos", limite = 12;
 
   catsEl.innerHTML = categorias.map((c) => `<button type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
@@ -50,7 +50,7 @@
     const res = CAT.filter((e) => (cat === "Todos" || e.c === cat) && (!t || norm(`${e.m} ${e.c} ${e.t} ${e.d || ""}`).includes(t) || norm(e.m).replace(/ /g, "").includes(sinEsp)));
     const vis = res.slice(0, limite);
     lista.innerHTML = vis.map((e) => {
-      const msg = e.c === "Discos de diamante" ? "Me interesan discos de diamante Husqvarna. Los necesito para:" : `Me interesa cotizar Husqvarna ${e.m} (${e.t}).`;
+      const msg = e.c === "Herramientas diamantadas" ? `Me interesan ${e.m.toLowerCase()} Husqvarna. Los necesito para:` : `Me interesa cotizar Husqvarna ${e.m} (${e.t}).`;
       return `<li><div><b>${esc(e.m)}</b><small>${esc(e.t)}${e.d ? " · " + esc(e.d) : ""}</small></div><a href="${esc(liga(msg))}" target="_blank" rel="noopener" data-lead="${esc(e.m)}">Cotizar</a></li>`;
     }).join("") || `<li class="vacio"><div><b>No lo encontramos en la lista</b><small>Igual lo podemos conseguir. Mándanos el modelo o dinos qué trabajo vas a hacer.</small></div><a href="${esc(liga("Busco este equipo Husqvarna: " + q.value.trim()))}" target="_blank" rel="noopener" data-lead="busqueda">Preguntar por WhatsApp</a></li>`;
     cuenta.textContent = res.length ? `${res.length} equipo${res.length === 1 ? "" : "s"}` : "";

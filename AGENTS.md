@@ -33,6 +33,8 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
+- 28 nov 2026 (2): Sebas y Álvaro pidieron que se vea de **AQIC** y no de Husqvarna. Marca AQ en todo el sitio: blanco, negro `#111214` y rojo AQ `#e3120b`, títulos Oswald en mayúsculas, texto Barlow, encabezado blanco con logo a color, hero "Ingeniería que construye resultados". La sección de equipos va en azul Husqvarna `#273a60` con detalles naranjas `#e8641e` (solo ahí, que no domine). Buscador alineado al menú del portal Husqvarna (Herramientas diamantadas primero, Preparación de superficies, Demolición remota).
+
 - 28 nov 2026: Álvaro confirmó que Demek es cliente. Idea de Sebas: destacados con foto arriba + buscador de toda la línea sin salir del sitio. Hecho: `public/catalogo.js` (100 modelos de máquinas de husqvarnaconstruction.com/mx + discos de diamante; editar ahí) y buscador en `#linea` (texto + filtros por categoría, 12 resultados y "Ver más", botón Cotizar → WhatsApp con modelo; si no encuentra, "Preguntar por WhatsApp" con lo que escribió). Lógica en `public/app.js`. El catálogo que pasó Sebas (portal.husqvarnagroup.com/mx/products) es el portal de distribuidores y no se puede leer desde la sesión.
 
 - 27 nov 2026: v1 en `main` (sin Worker creado aún). Contenido tomado del WordPress actual (hecho por Ricardo Ricaud).

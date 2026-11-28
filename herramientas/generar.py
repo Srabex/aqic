@@ -18,6 +18,6 @@ async def main():
     Image.open(R / "diseno/og.png").convert("RGB").save(R / "public/og.jpg", quality=86, optimize=True)
     (R / "diseno/og.png").unlink()
     # apple-touch-icon sin esquinas redondeadas: fondo lleno
-    a = Image.open(R / "public/apple-touch-icon.png").convert("RGBA"); f = Image.new("RGBA", a.size, "#16191d"); f.alpha_composite(a); f.convert("RGB").save(R / "public/apple-touch-icon.png")
+    a = Image.open(R / "public/apple-touch-icon.png").convert("RGBA"); f = Image.new("RGBA", a.size, "#111214"); f.alpha_composite(a); f.convert("RGB").save(R / "public/apple-touch-icon.png")
     Image.open(R / "public/icon-512.png").save(R / "public/favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 asyncio.run(main())
