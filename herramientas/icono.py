@@ -3,7 +3,7 @@ Uso: python3 herramientas/icono.py"""
 import re, pathlib
 from PIL import Image, ImageFilter
 R = pathlib.Path(__file__).resolve().parent.parent
-COL = {"w": (255,255,255), "m": (175,175,175), "d": (100,100,100), "k": (17,17,17), "r": (237,28,14)}
+COL = {"w": (255,255,255), "m": (175,175,175), "d": (100,100,100), "k": (31,34,37), "r": (242,17,3)}
 filas = (R/"diseno/aq-icono.rle").read_text().split()
 assert len(filas) == 256, len(filas)
 im = Image.new("RGB", (256,256), "white"); px = im.load()

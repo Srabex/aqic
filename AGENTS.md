@@ -33,11 +33,20 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - Lista de modelos Husqvarna que maneja o vende más (para destacados con foto) y si quiere quitar alguno del buscador; más fotos de obras.
 - Las descripciones de los equipos son genéricas por tipo: que Álvaro las revise.
 
+## Marca oficial (de "AQ_Junio_2026.pdf", lo que le entregó Luisa)
+
+- Colores: negro carbón `#1F2225`, rojo `#F21103`, gris cálido `#706C65`, gris claro `#C0C1BB`, arena `#B2A18B`, gris medio `#9C9C9A` (+ negro y blanco).
+- Tipografías: **Oswald** (títulos) y **Barlow** (texto).
+- Materiales de referencia: concreto, piedra, grava, block, acero, madera, cielo, chaleco naranja.
+- Flyer junio 2026: "Nueva alianza · Somos distribuidores autorizados Husqvarna · Precios especiales para la CMIC" (por confirmar si sigue vigente antes de ponerlo en el sitio).
+
 ## Estado
+
+- 28 nov 2026 (6): sitio, OG e íconos con los colores oficiales (rojo `#F21103`, negro `#1F2225`, gris `#706C65`).
 
 - 28 nov 2026 (5): **Se quitó la dirección** (Calle Séptima #6521, Lagos Norte) del sitio y de los datos para Google, a petición de Sebas; queda solo "Chihuahua, Chih.". Álvaro dará la dirección correcta después.
 
-- 28 nov 2026 (4): favicon e íconos con el ícono real de AQ (pedido de Sebas). **Rojo real del logo: `#ED1C0E`** (medido en AQ-Icons.png); el sitio y la OG ya lo usan.
+- 28 nov 2026 (4): favicon e íconos con el ícono real de AQ (pedido de Sebas). Rojo medido en AQ-Icons.png: `#ED1C0E` (reemplazado por el oficial `#F21103`).
 
 - 28 nov 2026 (3): Discos y coronas activos del portal de distribuidores (revisado en el Chrome de Sebas) agregados al buscador como líneas (VARI-CUT, ELITE-CUT, TACTI-CUT, F-series de piso, JW, Banner Line, VARI-DRILL). Sin precios.
 - 28 nov 2026 (2): Sebas y Álvaro pidieron que se vea de **AQIC** y no de Husqvarna. Marca AQ en todo el sitio: blanco, negro `#111214` y rojo AQ (hoy `#ed1c0e`), títulos Oswald en mayúsculas, texto Barlow, encabezado blanco con logo a color, hero "Ingeniería que construye resultados". La sección de equipos va en azul Husqvarna `#273a60` con detalles naranjas `#e8641e` (solo ahí, que no domine). Buscador alineado al menú del portal Husqvarna (Herramientas diamantadas primero, Preparación de superficies, Demolición remota).
