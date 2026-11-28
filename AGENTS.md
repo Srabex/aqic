@@ -42,6 +42,8 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
+- 28 nov 2026 (7): **Logo en vector** (no existía): `diseno/marca/` con ícono y horizontal en color, negro y blanco (SVG + PNG). Reconstruido con geometría limpia sobre el ícono original (aro, A, triángulo rojo; mismo "aire" entre piezas) y el texto en Barlow SemiBold convertido a trazo, medido contra el logo de Luisa. Regenerar: `python3 herramientas/logo.py` (necesita Barlow en `~/.fonts`).
+
 - 28 nov 2026 (6): sitio, OG e íconos con los colores oficiales (rojo `#F21103`, negro `#1F2225`, gris `#706C65`).
 
 - 28 nov 2026 (5): **Se quitó la dirección** (Calle Séptima #6521, Lagos Norte) del sitio y de los datos para Google, a petición de Sebas; queda solo "Chihuahua, Chih.". Álvaro dará la dirección correcta después.
