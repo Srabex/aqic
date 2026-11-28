@@ -1,4 +1,4 @@
-// Línea Husqvarna Construction (máquinas) tomada de husqvarnaconstruction.com/mx, 28 nov 2026.
+// Línea Husqvarna Construction tomada de husqvarnaconstruction.com/mx (máquinas) y portal.husqvarnagroup.com/mx (herramientas diamantadas, solo productos activos), 28 nov 2026.
 // m = modelo, c = categoría, t = tipo, d = dato clave (opcional).
 // Para agregar o quitar modelos, edita esta lista. Precio y existencia se confirman por WhatsApp.
 window.CATALOGO = [
@@ -112,7 +112,24 @@ window.CATALOGO = [
   { m: "A 45", c: "Polvo y lodo", t: "Purificador de aire", d: "1,035 m³/h" },
   { m: "A 100", c: "Polvo y lodo", t: "Purificador de aire", d: "2,010 m³/h" },
   // Herramientas diamantadas (mismo orden que el portal de Husqvarna)
-  { m: "Discos de diamante", c: "Herramientas diamantadas", t: "Para concreto, asfalto, mampostería y multiuso", d: "Para cortadoras de disco y de piso" },
+  { m: "Discos de diamante", c: "Herramientas diamantadas", t: "Te ayudamos a elegir el disco para tu material", d: "Concreto, asfalto, mampostería, metal" },
+  { m: "Disco VARI-CUT S35 / S45", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de disco" },
+  { m: "Disco VARI-CUT S65H / S85H", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de disco" },
+  { m: "Disco ELITE-CUT S35 / S45 / S65 EXO-GRIT", c: "Herramientas diamantadas", t: "Disco de diamante de alto rendimiento" },
+  { m: "Disco ELITE-CUT S1610 / S1620", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de disco" },
+  { m: "Disco TACTI-CUT S50H / S85", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de disco" },
+  { m: "Disco TACTI-CUT S35S BAT", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de batería" },
+  { m: "Disco FLX-CUT S50", c: "Herramientas diamantadas", t: "Disco de diamante multiuso" },
+  { m: "Disco EL 35 / EL 70 CnB", c: "Herramientas diamantadas", t: "Disco para cortadoras Cut-n-Break" },
+  { m: "Disco VARI-DISC RAIL", c: "Herramientas diamantadas", t: "Disco para corte de riel" },
+  { m: "Disco ELITE-CUT F1635C a F1699C", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de piso" },
+  { m: "Disco VARI-CUT F1635C a F1699C", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de piso" },
+  { m: "Disco Professional F610C / F910C", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de piso" },
+  { m: "Disco F1165G Green Concrete", c: "Herramientas diamantadas", t: "Disco para concreto fresco" },
+  { m: "Disco JW30 / JW40", c: "Herramientas diamantadas", t: "Disco para juntas en piso" },
+  { m: "Disco Banner Line Gold 150B / Blue 200B", c: "Herramientas diamantadas", t: "Disco de diamante para cortadora de piso" },
+  { m: "Corona VARI-DRILL B10", c: "Herramientas diamantadas", t: "Corona (broca) de diamante para perforación" },
+  { m: "Coronas Banner Line uso general", c: "Herramientas diamantadas", t: "Coronas (brocas) de diamante" },
   { m: "Cadenas de diamante", c: "Herramientas diamantadas", t: "Para cortadoras de cadena" },
   { m: "Coronas de diamante", c: "Herramientas diamantadas", t: "Brocas para perforación de concreto" },
   { m: "Hilos diamantados", c: "Herramientas diamantadas", t: "Para cortadoras de hilo" },
