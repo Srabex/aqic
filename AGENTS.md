@@ -26,12 +26,16 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Por confirmar con Álvaro
 
+- Dirección que sí va en el sitio (la de Calle Séptima se quitó el 28 nov 2026).
+
 - Cifras del hero: +10 años, +52 proyectos, 35 clientes (las puso Ricardo en el WordPress).
 - Qué equipo es la foto `zk-84-1797` (en el sitio viejo decía "Allanadora doble"); se muestra como "Allanadora doble".
 - Lista de modelos Husqvarna que maneja o vende más (para destacados con foto) y si quiere quitar alguno del buscador; más fotos de obras.
 - Las descripciones de los equipos son genéricas por tipo: que Álvaro las revise.
 
 ## Estado
+
+- 28 nov 2026 (5): **Se quitó la dirección** (Calle Séptima #6521, Lagos Norte) del sitio y de los datos para Google, a petición de Sebas; queda solo "Chihuahua, Chih.". Álvaro dará la dirección correcta después.
 
 - 28 nov 2026 (4): favicon e íconos con el ícono real de AQ (pedido de Sebas). **Rojo real del logo: `#ED1C0E`** (medido en AQ-Icons.png); el sitio y la OG ya lo usan.
 
