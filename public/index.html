@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilos.css?v=2">
+<link rel="stylesheet" href="/estilos.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -147,27 +147,15 @@
       <a class="btn btn-wa btn-bloque" data-wa data-msg="Busco un equipo Husqvarna que no está en la página. Lo necesito para:" href="https://wa.me/526142959390">Preguntar por otro equipo</a>
     </article>
   </div>
-  <div class="linea">
-    <h3>Toda la línea Husqvarna Construction</h3>
-    <p>Toca lo que necesitas y te mandamos opciones, precio y disponibilidad.</p>
-    <div class="chips">
-      <a data-wa data-msg="Me interesan discos de diamante Husqvarna." href="https://wa.me/526142959390">Discos de diamante</a>
-      <a data-wa data-msg="Me interesa una cortadora de disco Husqvarna." href="https://wa.me/526142959390">Cortadoras de disco</a>
-      <a data-wa data-msg="Me interesa una cortadora de piso Husqvarna." href="https://wa.me/526142959390">Cortadoras de piso</a>
-      <a data-wa data-msg="Me interesa una cortadora de mesa o de mampostería Husqvarna." href="https://wa.me/526142959390">Cortadoras de mesa</a>
-      <a data-wa data-msg="Me interesa una sierra de muro (cortamuros) Husqvarna." href="https://wa.me/526142959390">Cortamuros</a>
-      <a data-wa data-msg="Me interesa una cortadora de hilo Husqvarna." href="https://wa.me/526142959390">Cortadoras de hilo</a>
-      <a data-wa data-msg="Me interesa un motor de perforación (perforadora de núcleo) Husqvarna." href="https://wa.me/526142959390">Perforación</a>
-      <a data-wa data-msg="Me interesa un vibrador para concreto Husqvarna." href="https://wa.me/526142959390">Vibradores de concreto</a>
-      <a data-wa data-msg="Me interesa una regla vibratoria Husqvarna." href="https://wa.me/526142959390">Reglas vibratorias</a>
-      <a data-wa data-msg="Me interesa un apisonador (bailarina) Husqvarna." href="https://wa.me/526142959390">Apisonadores</a>
-      <a data-wa data-msg="Me interesa una placa vibratoria compactadora Husqvarna." href="https://wa.me/526142959390">Placas vibratorias</a>
-      <a data-wa data-msg="Me interesa un rodillo compactador Husqvarna." href="https://wa.me/526142959390">Rodillos compactadores</a>
-      <a data-wa data-msg="Me interesa una allanadora Husqvarna." href="https://wa.me/526142959390">Allanadoras</a>
-      <a data-wa data-msg="Me interesa una pulidora de piso Husqvarna." href="https://wa.me/526142959390">Pulidoras de piso</a>
-      <a data-wa data-msg="Me interesa un robot de demolición Husqvarna." href="https://wa.me/526142959390">Robots de demolición</a>
-      <a data-wa data-msg="Me interesa un equipo para polvo o lodo Husqvarna." href="https://wa.me/526142959390">Control de polvo y lodo</a>
-    </div>
+  <div class="linea" id="linea">
+    <h3>Busca en toda la línea Husqvarna Construction</h3>
+    <p>Más de 90 equipos. Escribe el modelo o lo que necesitas hacer y te cotizamos por WhatsApp sin que salgas de aquí.</p>
+    <label class="buscador"><span class="sr">Buscar equipo</span><input id="q" type="search" placeholder="Ej. K 770, placa vibratoria, pulidora…" autocomplete="off" enterkeyhint="search"></label>
+    <div class="cats" id="cats" role="group" aria-label="Filtrar por categoría"></div>
+    <p class="cuenta" id="cuenta" aria-live="polite"></p>
+    <ul class="lista" id="lista"></ul>
+    <button class="btn btn-linea-osc" id="mas" type="button" hidden>Ver más equipos</button>
+    <p class="nota">Modelos de la línea Husqvarna Construction México. Precio y existencia se confirman por WhatsApp.</p>
   </div>
 </section>
 
@@ -282,6 +270,7 @@
   <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
 </a>
 
-<script src="/app.js?v=1" defer></script>
+<script src="/catalogo.js?v=1" defer></script>
+<script src="/app.js?v=2" defer></script>
 </body>
 </html>

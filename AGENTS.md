@@ -28,11 +28,11 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 - Cifras del hero: +10 años, +52 proyectos, 35 clientes (las puso Ricardo en el WordPress).
 - Qué equipo es la foto `zk-84-1797` (en el sitio viejo decía "Allanadora doble"); se muestra como "Allanadora doble".
-- Lista de modelos Husqvarna que maneja; más fotos de obras.
+- Lista de modelos Husqvarna que maneja o vende más (para destacados con foto) y si quiere quitar alguno del buscador; más fotos de obras.
 - Las descripciones de los equipos son genéricas por tipo: que Álvaro las revise.
 
 ## Estado
 
-- 28 nov 2026: Álvaro confirmó que Demek es cliente. Se agregó "Toda la línea Husqvarna Construction" (16 categorías como botones de WhatsApp, tomadas de husqvarnaconstruction.com/mx). El catálogo que pasó Sebas (portal.husqvarnagroup.com/mx/products) es el portal de distribuidores y no se puede leer desde la sesión.
+- 28 nov 2026: Álvaro confirmó que Demek es cliente. Idea de Sebas: destacados con foto arriba + buscador de toda la línea sin salir del sitio. Hecho: `public/catalogo.js` (100 modelos de máquinas de husqvarnaconstruction.com/mx + discos de diamante; editar ahí) y buscador en `#linea` (texto + filtros por categoría, 12 resultados y "Ver más", botón Cotizar → WhatsApp con modelo; si no encuentra, "Preguntar por WhatsApp" con lo que escribió). Lógica en `public/app.js`. El catálogo que pasó Sebas (portal.husqvarnagroup.com/mx/products) es el portal de distribuidores y no se puede leer desde la sesión.
 
 - 27 nov 2026: v1 en `main` (sin Worker creado aún). Contenido tomado del WordPress actual (hecho por Ricardo Ricaud).

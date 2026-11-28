@@ -116,8 +116,21 @@ h3{font-size:20px;font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.linea{margin-top:36px;padding:24px;background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:4px}
-.linea p{color:var(--gris);margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #c4c2bc;border-radius:999px;background:#f6f6f4;text-decoration:none;font-weight:600;font-size:15px}
-.chips a:hover{border-color:var(--naranja);color:var(--naranja2)}
+.linea{margin-top:36px;padding:clamp(18px,3vw,28px);background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:4px}
+.linea>p{color:var(--gris);margin:0 0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.buscador input{width:100%;font:17px Archivo,Inter,system-ui,sans-serif;padding:14px 16px;border:2px solid #c4c2bc;border-radius:4px;background:#fff;color:var(--tinta)}
+.buscador input:focus{border-color:var(--naranja);outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.cats button{flex:none;min-height:40px;padding:6px 14px;border:1px solid #c4c2bc;border-radius:999px;background:#f6f6f4;font:600 14px Archivo,Inter,system-ui,sans-serif;color:var(--tinta);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--grafito);border-color:var(--grafito);color:#fff}
+.cuenta{font-size:14px;color:var(--gris);margin:8px 0}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.lista li{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;border:1px solid var(--linea);border-radius:4px;background:#fbfbfa}
+.lista b{display:block;font-size:16px}
+.lista small{display:block;color:var(--gris);font-size:13px;line-height:1.35}
+.lista a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:6px 12px;border-radius:4px;background:var(--naranja);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+.lista .vacio{display:block;background:#fff}
+.lista .vacio a{margin-top:10px}
+.btn-linea-osc{margin-top:14px;border-color:var(--grafito);color:var(--grafito);background:transparent}
+.nota{font-size:13px;color:var(--gris);margin:14px 0 0}
