@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de identidad AQIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico, directo, de obra. IDEA: plano de ingeniería: hojas con cuadro de datos y cotas.
+   PICTURE: el logo grande con sus cotas de construcción. COLOUR and TYPE: blanco, negro carbón, rojo AQ solo de acento; Oswald + Barlow.
+   LAYOUT: una hoja por tema, apiladas; se imprime una hoja por página. */
+:root{--negro:#1F2225;--rojo:#F21103;--gc:#706C65;--gl:#C0C1BB;--arena:#B2A18B;--gm:#9C9C9A;--papel:#fff;--fondo:#ECEBE7;--linea:#D9D8D3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--negro);font:16px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600;text-transform:uppercase}
+h3{font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0 0 10px}
+.indice{position:sticky;top:0;z-index:5;background:var(--negro);display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,12px)}
+.indice a{flex:none;color:#fff;text-decoration:none;font:500 14px Barlow,sans-serif;padding:8px 12px;border-radius:3px;opacity:.85}
+.indice a:hover{background:#34383c;opacity:1}
+.hoja{background:var(--papel);max-width:1120px;margin:28px auto;padding:clamp(24px,4vw,56px);position:relative;box-shadow:0 2px 14px rgba(0,0,0,.08);min-height:620px}
+.cajetin{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid var(--negro);margin-top:36px;padding-top:10px;font-size:13px;color:var(--gc)}
+.cajetin b{color:var(--negro);font-weight:600}
+.num{font:600 13px Oswald,sans-serif;color:var(--rojo)}
+.cab{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.cab .num{font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.caja{border:1px solid var(--linea);border-radius:3px;padding:18px}
+.gris{color:var(--gc)}
+.chico{font-size:14px}
+svg.logo{display:block;width:100%;height:auto}
+.f-negro{fill:var(--negro)}.f-rojo{fill:var(--rojo)}.f-blanco{fill:#fff}
+/* portada */
+.portada{min-height:700px;display:flex;flex-direction:column;justify-content:space-between;background:var(--papel)}
+.portada .logo{max-width:760px}
+.portada h1{font-size:clamp(44px,7vw,86px);text-transform:uppercase;font-weight:700;margin-top:40px}
+.portada .franja{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--negro)}
+.portada .franja::after{content:"";position:absolute;left:0;bottom:0;width:90px;height:14px;background:var(--rojo)}
+/* frases */
+.frase{font:600 clamp(22px,2.6vw,30px)/1.15 Oswald,sans-serif;text-transform:uppercase;padding:16px 18px;border-left:5px solid var(--rojo);background:#F6F6F4}
+.frase small{display:block;font:500 13px Barlow,sans-serif;text-transform:none;color:var(--gc);margin-top:6px}
+.sino{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--linea)}
+.sino div{padding:12px 14px;border-bottom:1px solid var(--linea)}
+.sino .si{border-right:1px solid var(--linea)}
+.sino .t{font:600 14px Oswald,sans-serif;text-transform:uppercase}
+.sino .si.t{color:#0d7a3a}.sino .no.t{color:var(--rojo)}
+.lista{margin:0;padding-left:18px}.lista li{margin:4px 0}
+/* logo */
+.lienzo{position:relative;background:#fff;border:1px solid var(--linea);padding:40px;display:grid;place-items:center}
+.lienzo.oscuro{background:var(--negro);border-color:var(--negro)}
+.lienzo.rojo{background:var(--rojo);border-color:var(--rojo)}
+.lienzo.arena{background:var(--arena);border-color:var(--arena)}
+.lienzo.foto{background:linear-gradient(135deg,#6f6a62,#3a3c3e 55%,#1f2225)}
+.etq{font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gc);margin-top:8px}
+.cotas{position:relative;padding:44px}
+.cotas .x{position:absolute;inset:0;border:2px dashed var(--rojo);pointer-events:none}
+.cotas .mx{position:absolute;font:600 13px Oswald,sans-serif;color:var(--rojo)}
+.mal{position:relative}
+.mal::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--rojo) calc(50% - 2px),var(--rojo) calc(50% + 2px),transparent calc(50% + 2px));opacity:.85}
+/* color */
+.muestra{border-radius:3px;overflow:hidden;border:1px solid var(--linea)}
+.muestra .c{height:120px}
+.muestra .d{padding:10px 12px;font-size:13px;line-height:1.45}
+.muestra b{display:block;font:600 16px Oswald,sans-serif;text-transform:uppercase}
+.proporcion{display:flex;height:46px;border-radius:3px;overflow:hidden;border:1px solid var(--linea);margin:10px 0 6px}
+/* tipo */
+.especimen{font-size:clamp(60px,9vw,120px);line-height:.95}
+.osw{font-family:Oswald,sans-serif}.bar{font-family:Barlow,sans-serif}
+/* materiales */
+.mat{aspect-ratio:1;border-radius:3px;position:relative;overflow:hidden}
+.mat span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);font:600 12px Oswald,sans-serif;text-transform:uppercase;padding:3px 7px;border-radius:2px}
+.concreto{background:radial-gradient(circle at 20% 30%,#cfcfca 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,#b9b8b2 0 1.5px,transparent 2.5px) 0 0/17px 17px,#d8d7d2}
+.piedra{background:radial-gradient(ellipse at 30% 40%,#8a6f62 0 18%,transparent 19%) 0 0/60px 48px,radial-gradient(ellipse at 70% 70%,#6e5348 0 20%,transparent 21%) 0 0/54px 44px,#5d4a42}
+.grava{background:radial-gradient(circle,#a79a88 0 2px,transparent 3px) 0 0/9px 9px,radial-gradient(circle,#7d7465 0 2px,transparent 3px) 4px 5px/11px 11px,#c8bba8}
+.block{background:linear-gradient(#9aa0a6 2px,transparent 2px) 0 0/100% 34px,linear-gradient(90deg,#9aa0a6 2px,transparent 2px) 0 0/70px 100%,#c9ccce}
+.acero{background:repeating-linear-gradient(135deg,#7f8a93 0 6px,#5c666e 6px 9px),#6b757c}
+.madera{background:repeating-linear-gradient(100deg,#d9b98a 0 10px,#c9a473 10px 13px,#e1c497 13px 22px)}
+.cielo{background:linear-gradient(#3f7fd0,#8fbbe8)}
+.chaleco{background:linear-gradient(90deg,transparent 40%,#e8eaea 40% 52%,transparent 52%),#f06a10}
+/* co-marca */
+.comarca{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.husq{display:inline-flex;align-items:center;gap:8px;font:700 22px Arial,sans-serif;color:#273a60;letter-spacing:-.01em}
+.husq i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;background:#273a60;color:#fff;font:700 18px Arial;font-style:normal}
+.sep{width:2px;align-self:stretch;background:var(--linea)}
+/* aplicaciones */
+.tel{width:240px;max-width:100%;margin:0 auto;border:10px solid #111;border-radius:30px;overflow:hidden;background:#fff}
+.post{aspect-ratio:4/5;background:var(--negro);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-radius:3px;position:relative;overflow:hidden}
+.post.blanco{background:#fff;color:var(--negro);border:1px solid var(--linea)}
+.post h4{font:700 26px/1.02 Oswald,sans-serif;text-transform:uppercase;margin:0}
+.post .boton{align-self:flex-start;background:var(--rojo);color:#fff;font:600 13px Barlow,sans-serif;padding:7px 12px;border-radius:3px}
+.post .marca{width:120px}
+.post .marca.ic{width:40px}
+.coti{border:1px solid var(--linea);padding:22px;font-size:13px;background:#fff}
+.coti table{width:100%;border-collapse:collapse;margin:12px 0}
+.coti th{text-align:left;font:600 12px Oswald,sans-serif;text-transform:uppercase;border-bottom:2px solid var(--negro);padding:6px 4px}
+.coti td{border-bottom:1px solid var(--linea);padding:6px 4px}
+.coti td.n,.coti th.n{text-align:right;white-space:nowrap}
+.coti .total{display:flex;justify-content:flex-end;gap:16px;font:600 18px Oswald,sans-serif}
+.coti .total b{color:var(--rojo)}
+.tarjeta{aspect-ratio:9/5;border-radius:4px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--linea);background:#fff}
+.tarjeta.osc{background:var(--negro);color:#fff;border-color:var(--negro)}
+.vacio{border:2px dashed var(--gl);border-radius:4px;min-height:300px;display:grid;place-items:center;text-align:center;color:var(--gc);padding:24px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.grid4.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.sino{grid-template-columns:minmax(0,1fr)}.sino .si{border-right:0}.hoja{margin:14px 8px}}
+@media print{body{background:#fff}.indice{display:none}.hoja{box-shadow:none;margin:0;max-width:none;page-break-after:always;min-height:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="p-aro" d="M773.90 911.40 A479.0 479.0 0 1 1 883.09 812.64 L829.48 697.36 A369.0 369.0 0 1 0 726.87 810.27 Z"/>
+    <path id="p-a" d="M446.00 260.00 L582.00 260.00 L907.04 959.00 L771.04 959.00 L514.00 406.24 L335.80 789.47 A329.00 329.00 0 0 1 241.52 699.74 Z"/>
+    <path id="p-tri" d="M116 963 L151 888 A523.0 523.0 0 0 0 240 963 Z"/>
+    <path id="p-txt" d="M1261.01 910.56V660.44Q1261.01 658.5899999999999 1262.3049999999998 657.295Q1263.6 656.0 1265.45 656.0H1299.49Q1301.34 656.0 1302.635 657.295Q1303.93 658.5899999999999 1303.93 660.44V910.56Q1303.93 912.41 1302.635 913.7049999999999Q1301.34 915.0 1299.49 915.0H1265.45Q1263.6 915.0 1262.3049999999998 913.7049999999999Q1261.01 912.41 1261.01 910.56Z M1512.98 656.0H1547.02Q1548.8700000000001 656.0 1550.165 657.295Q1551.46 658.5899999999999 1551.46 660.44V910.56Q1551.46 912.41 1550.165 913.7049999999999Q1548.8700000000001 915.0 1547.02 915.0H1514.0900000000001Q1510.39 915.0 1508.91 912.04L1402.3500000000001 737.4Q1401.6100000000001 736.29 1400.8700000000001 736.4749999999999Q1400.13 736.66 1400.13 738.14L1400.8700000000001 910.56Q1400.8700000000001 912.41 1399.575 913.7049999999999Q1398.28 915.0 1396.43 915.0H1362.39Q1360.54 915.0 1359.245 913.7049999999999Q1357.95 912.41 1357.95 910.56V660.44Q1357.95 658.5899999999999 1359.245 657.295Q1360.54 656.0 1362.39 656.0H1395.3200000000002Q1399.02 656.0 1400.5 658.96L1506.69 833.6Q1507.43 834.71 1508.17 834.5250000000001Q1508.91 834.34 1508.91 832.86L1508.54 660.44Q1508.54 658.5899999999999 1509.835 657.295Q1511.13 656.0 1512.98 656.0Z M1599.19 830.27V740.73Q1599.19 714.46 1610.66 694.665Q1622.13 674.87 1643.22 663.9549999999999Q1664.31 653.04 1692.06 653.04Q1719.44 653.04 1740.345 663.77Q1761.25 674.5 1772.72 693.0Q1784.19 711.5 1784.19 734.81V737.77Q1784.19 739.62 1782.895 740.915Q1781.6 742.21 1779.75 742.21H1746.08Q1744.23 742.21 1742.935 740.915Q1741.64 739.62 1741.64 737.77V735.9200000000001Q1741.64 715.94 1728.1350000000002 702.99Q1714.63 690.04 1692.06 690.04Q1669.49 690.04 1655.8000000000002 703.545Q1642.1100000000001 717.05 1642.1100000000001 739.25V831.75Q1642.1100000000001 853.95 1656.54 867.455Q1670.97 880.96 1693.91 880.96Q1716.1100000000001 880.96 1728.875 869.3050000000001Q1741.64 857.65 1741.64 837.3V814.36Q1741.64 812.51 1739.79 812.51H1694.28Q1692.43 812.51 1691.1350000000002 811.2149999999999Q1689.8400000000001 809.92 1689.8400000000001 808.07V780.69Q1689.8400000000001 778.84 1691.1350000000002 777.5450000000001Q1692.43 776.25 1694.28 776.25H1779.75Q1781.6 776.25 1782.895 777.5450000000001Q1784.19 778.84 1784.19 780.69V828.05Q1784.19 870.6 1759.2150000000001 894.28Q1734.24 917.96 1692.06 917.96Q1664.31 917.96 1643.22 907.0450000000001Q1622.13 896.13 1610.66 876.15Q1599.19 856.17 1599.19 830.27Z M2003.23 693.0H1877.06Q1875.21 693.0 1875.21 694.85V764.04Q1875.21 765.89 1877.06 765.89H1961.79Q1963.6399999999999 765.89 1964.935 767.185Q1966.23 768.48 1966.23 770.33V798.45Q1966.23 800.3 1964.935 801.595Q1963.6399999999999 802.89 1961.79 802.89H1877.06Q1875.21 802.89 1875.21 804.74V876.15Q1875.21 878.0 1877.06 878.0H2003.23Q2005.08 878.0 2006.375 879.2950000000001Q2007.67 880.59 2007.67 882.44V910.56Q2007.67 912.41 2006.375 913.7049999999999Q2005.08 915.0 2003.23 915.0H1836.73Q1834.8799999999999 915.0 1833.585 913.7049999999999Q1832.29 912.41 1832.29 910.56V660.44Q1832.29 658.5899999999999 1833.585 657.295Q1834.8799999999999 656.0 1836.73 656.0H2003.23Q2005.08 656.0 2006.375 657.295Q2007.67 658.5899999999999 2007.67 660.44V688.56Q2007.67 690.41 2006.375 691.7049999999999Q2005.08 693.0 2003.23 693.0Z M2206.36 656.0H2240.4Q2242.25 656.0 2243.545 657.295Q2244.84 658.5899999999999 2244.84 660.44V910.56Q2244.84 912.41 2243.545 913.7049999999999Q2242.25 915.0 2240.4 915.0H2207.47Q2203.77 915.0 2202.29 912.04L2095.73 737.4Q2094.99 736.29 2094.25 736.4749999999999Q2093.5099999999998 736.66 2093.5099999999998 738.14L2094.25 910.56Q2094.25 912.41 2092.955 913.7049999999999Q2091.66 915.0 2089.81 915.0H2055.77Q2053.92 915.0 2052.625 913.7049999999999Q2051.33 912.41 2051.33 910.56V660.44Q2051.33 658.5899999999999 2052.625 657.295Q2053.92 656.0 2055.77 656.0H2088.7Q2092.4 656.0 2093.88 658.96L2200.0699999999997 833.6Q2200.81 834.71 2201.55 834.5250000000001Q2202.29 834.34 2202.29 832.86L2201.92 660.44Q2201.92 658.5899999999999 2203.215 657.295Q2204.5099999999998 656.0 2206.36 656.0Z M2298.86 910.56V660.44Q2298.86 658.5899999999999 2300.1549999999997 657.295Q2301.45 656.0 2303.2999999999997 656.0H2337.3399999999997Q2339.19 656.0 2340.4849999999997 657.295Q2341.7799999999997 658.5899999999999 2341.7799999999997 660.44V910.56Q2341.7799999999997 912.41 2340.4849999999997 913.7049999999999Q2339.19 915.0 2337.3399999999997 915.0H2303.2999999999997Q2301.45 915.0 2300.1549999999997 913.7049999999999Q2298.86 912.41 2298.86 910.56Z M2566.74 693.0H2440.57Q2438.72 693.0 2438.72 694.85V764.04Q2438.72 765.89 2440.57 765.89H2525.3Q2527.15 765.89 2528.4449999999997 767.185Q2529.74 768.48 2529.74 770.33V798.45Q2529.74 800.3 2528.4449999999997 801.595Q2527.15 802.89 2525.3 802.89H2440.57Q2438.72 802.89 2438.72 804.74V876.15Q2438.72 878.0 2440.57 878.0H2566.74Q2568.59 878.0 2569.885 879.2950000000001Q2571.18 880.59 2571.18 882.44V910.56Q2571.18 912.41 2569.885 913.7049999999999Q2568.59 915.0 2566.74 915.0H2400.24Q2398.39 915.0 2397.0950000000003 913.7049999999999Q2395.8 912.41 2395.8 910.56V660.44Q2395.8 658.5899999999999 2397.0950000000003 657.295Q2398.39 656.0 2400.24 656.0H2566.74Q2568.59 656.0 2569.885 657.295Q2571.18 658.5899999999999 2571.18 660.44V688.56Q2571.18 690.41 2569.885 691.7049999999999Q2568.59 693.0 2566.74 693.0Z M2755.0699999999997 911.67 2706.23 805.11Q2705.49 803.63 2704.0099999999998 803.63H2659.61Q2657.7599999999998 803.63 2657.7599999999998 805.48V910.56Q2657.7599999999998 912.41 2656.465 913.7049999999999Q2655.17 915.0 2653.3199999999997 915.0H2619.2799999999997Q2617.43 915.0 2616.135 913.7049999999999Q2614.84 912.41 2614.84 910.56V660.44Q2614.84 658.5899999999999 2616.135 657.295Q2617.43 656.0 2619.2799999999997 656.0H2721.0299999999997Q2743.6 656.0 2760.99 665.435Q2778.38 674.87 2788.0 692.075Q2797.62 709.28 2797.62 731.48Q2797.62 757.01 2784.4849999999997 774.9549999999999Q2771.35 792.9 2748.04 799.9300000000001Q2747.2999999999997 799.9300000000001 2746.93 800.6700000000001Q2746.56 801.41 2746.93 802.15L2799.1 909.82Q2799.84 911.3 2799.84 912.04Q2799.84 915.0 2795.77 915.0H2760.25Q2756.5499999999997 915.0 2755.0699999999997 911.67ZM2657.7599999999998 694.85V768.48Q2657.7599999999998 770.33 2659.61 770.33H2715.11Q2732.87 770.33 2743.785 759.7850000000001Q2754.7 749.24 2754.7 731.85Q2754.7 714.46 2743.785 703.73Q2732.87 693.0 2715.11 693.0H2659.61Q2657.7599999999998 693.0 2657.7599999999998 694.85Z M2841.65 910.56V660.44Q2841.65 658.5899999999999 2842.9449999999997 657.295Q2844.24 656.0 2846.0899999999997 656.0H2880.1299999999997Q2881.98 656.0 2883.2749999999996 657.295Q2884.5699999999997 658.5899999999999 2884.5699999999997 660.44V910.56Q2884.5699999999997 912.41 2883.2749999999996 913.7049999999999Q2881.98 915.0 2880.1299999999997 915.0H2846.0899999999997Q2844.24 915.0 2842.9449999999997 913.7049999999999Q2841.65 912.41 2841.65 910.56ZM2842.7599999999998 627.1400000000001 2863.1099999999997 589.03Q2864.5899999999997 586.07 2868.66 586.07H2897.89Q2900.4799999999996 586.07 2901.4049999999997 587.7350000000001Q2902.33 589.4000000000001 2900.85 591.6200000000001L2875.3199999999997 629.36Q2873.47 632.32 2870.14 632.32H2845.72Q2843.1299999999997 632.32 2842.3899999999994 630.84Q2841.6499999999996 629.36 2842.7599999999998 627.1400000000001Z M3094.36 911.3 3082.15 871.71Q3081.41 870.23 3080.2999999999997 870.23H2982.62Q2981.5099999999998 870.23 2980.77 871.71L2968.56 911.3Q2967.45 915.0 2963.75 915.0H2926.75Q2924.5299999999997 915.0 2923.42 913.7049999999999Q2922.31 912.41 2923.0499999999997 909.82L3003.34 659.7Q3004.45 656.0 3008.15 656.0H3054.4Q3058.1 656.0 3059.21 659.7L3139.87 909.82Q3140.24 910.56 3140.24 911.67Q3140.24 915.0 3136.17 915.0H3099.17Q3095.47 915.0 3094.36 911.3ZM2993.72 836.56H3068.83Q3071.0499999999997 836.56 3070.31 834.34L3032.2 710.39Q3031.83 708.91 3031.09 708.91Q3030.35 708.91 3029.98 710.39L2992.24 834.34Q2991.87 836.56 2993.72 836.56Z M3314.51 910.19V811.03Q3314.51 809.55 3314.1400000000003 808.81L3237.92 661.1800000000001Q3237.1800000000003 659.7 3237.1800000000003 658.96Q3237.1800000000003 656.0 3241.25 656.0H3277.88Q3281.58 656.0 3283.06 659.33L3334.86 762.56Q3335.9700000000003 764.04 3337.08 762.56L3389.25 659.33Q3391.1000000000004 656.0 3394.4300000000003 656.0H3431.4300000000003Q3434.02 656.0 3434.945 657.48Q3435.8700000000003 658.96 3434.76 661.1800000000001L3358.17 808.81Q3357.4300000000003 810.29 3357.4300000000003 811.03V910.19Q3357.4300000000003 912.04 3356.135 913.335Q3354.84 914.63 3352.9900000000002 914.63H3318.9500000000003Q3317.1000000000004 914.63 3315.8050000000003 913.335Q3314.51 912.04 3314.51 910.19Z M3541.69 831.01V739.62Q3541.69 713.72 3553.16 694.11Q3564.63 674.5 3585.7200000000003 663.77Q3606.8100000000004 653.04 3634.5600000000004 653.04Q3661.94 653.04 3683.03 663.4Q3704.1200000000003 673.76 3715.59 692.63Q3727.0600000000004 711.5 3727.0600000000004 736.29Q3727.0600000000004 738.14 3725.7650000000003 739.435Q3724.4700000000003 740.73 3722.6200000000003 740.73L3688.5800000000004 742.58Q3684.1400000000003 742.58 3684.1400000000003 738.51Q3684.1400000000003 716.6800000000001 3670.635 703.36Q3657.13 690.04 3634.5600000000004 690.04Q3611.9900000000002 690.04 3598.3 703.36Q3584.61 716.6800000000001 3584.61 738.51V832.86Q3584.61 854.32 3598.3 867.6400000000001Q3611.9900000000002 880.96 3634.5600000000004 880.96Q3657.13 880.96 3670.635 867.825Q3684.1400000000003 854.69 3684.1400000000003 832.86Q3684.1400000000003 828.79 3688.5800000000004 828.79L3722.6200000000003 830.27Q3724.4700000000003 830.27 3725.7650000000003 831.38Q3727.0600000000004 832.49 3727.0600000000004 833.97Q3727.0600000000004 859.13 3715.59 878.185Q3704.1200000000003 897.24 3683.03 907.6Q3661.94 917.96 3634.5600000000004 917.96Q3606.8100000000004 917.96 3585.7200000000003 907.0450000000001Q3564.63 896.13 3553.16 876.52Q3541.69 856.91 3541.69 831.01Z M3766.65 827.6800000000001V743.3199999999999Q3766.65 716.6800000000001 3778.4900000000002 696.145Q3790.3300000000004 675.61 3811.6050000000005 664.325Q3832.88 653.04 3860.63 653.04Q3888.7500000000005 653.04 3910.0250000000005 664.325Q3931.3 675.61 3943.1400000000003 696.145Q3954.9800000000005 716.6800000000001 3954.9800000000005 743.3199999999999V827.6800000000001Q3954.9800000000005 854.69 3943.1400000000003 875.4100000000001Q3931.3 896.13 3910.0250000000005 907.415Q3888.7500000000005 918.7 3860.63 918.7Q3832.88 918.7 3811.42 907.415Q3789.9600000000005 896.13 3778.3050000000003 875.4100000000001Q3766.65 854.69 3766.65 827.6800000000001ZM3912.0600000000004 829.16V742.95Q3912.0600000000004 718.9 3898.0000000000005 704.47Q3883.9400000000005 690.04 3860.63 690.04Q3837.6900000000005 690.04 3823.63 704.47Q3809.57 718.9 3809.57 742.95V829.16Q3809.57 852.84 3823.63 867.27Q3837.6900000000005 881.7 3860.63 881.7Q3883.9400000000005 881.7 3898.0000000000005 867.27Q3912.0600000000004 852.84 3912.0600000000004 829.16Z M4157.740000000001 656.0H4191.780000000001Q4193.63 656.0 4194.925 657.295Q4196.22 658.5899999999999 4196.22 660.44V910.56Q4196.22 912.41 4194.925 913.7049999999999Q4193.63 915.0 4191.780000000001 915.0H4158.85Q4155.150000000001 915.0 4153.67 912.04L4047.11 737.4Q4046.3700000000003 736.29 4045.63 736.4749999999999Q4044.8900000000003 736.66 4044.8900000000003 738.14L4045.63 910.56Q4045.63 912.41 4044.335 913.7049999999999Q4043.0400000000004 915.0 4041.19 915.0H4007.15Q4005.3 915.0 4004.005 913.7049999999999Q4002.7100000000005 912.41 4002.7100000000005 910.56V660.44Q4002.7100000000005 658.5899999999999 4004.005 657.295Q4005.3 656.0 4007.15 656.0H4040.0800000000004Q4043.78 656.0 4045.26 658.96L4151.450000000001 833.6Q4152.1900000000005 834.71 4152.93 834.5250000000001Q4153.67 834.34 4153.67 832.86L4153.3 660.44Q4153.3 658.5899999999999 4154.595 657.295Q4155.89 656.0 4157.740000000001 656.0Z M4238.77 843.59V834.34Q4238.77 832.49 4240.0650000000005 831.1949999999999Q4241.360000000001 829.9 4243.21 829.9H4276.14Q4277.990000000001 829.9 4279.285000000001 831.1949999999999Q4280.580000000001 832.49 4280.580000000001 834.34V841.37Q4280.580000000001 858.39 4295.75 869.675Q4310.92 880.96 4337.1900000000005 880.96Q4359.76 880.96 4371.2300000000005 871.34Q4382.700000000001 861.72 4382.700000000001 846.55Q4382.700000000001 836.19 4376.410000000001 828.975Q4370.120000000001 821.76 4358.465 815.8399999999999Q4346.81 809.92 4323.500000000001 801.04Q4297.2300000000005 791.42 4280.950000000001 782.91Q4264.67 774.4 4253.755 759.7850000000001Q4242.84 745.1700000000001 4242.84 723.34Q4242.84 690.78 4266.52 671.91Q4290.200000000001 653.04 4329.790000000001 653.04Q4357.540000000001 653.04 4378.8150000000005 662.66Q4400.09 672.28 4411.93 689.485Q4423.77 706.69 4423.77 729.26V735.55Q4423.77 737.4 4422.475 738.6949999999999Q4421.18 739.99 4419.330000000001 739.99H4386.030000000001Q4384.18 739.99 4382.885 738.6949999999999Q4381.59 737.4 4381.59 735.55V731.48Q4381.59 714.09 4367.345 702.065Q4353.1 690.04 4327.9400000000005 690.04Q4307.59 690.04 4296.305 698.55Q4285.02 707.06 4285.02 722.6Q4285.02 733.7 4290.9400000000005 740.73Q4296.860000000001 747.76 4308.700000000001 753.495Q4320.540000000001 759.23 4345.330000000001 768.11Q4371.6 778.1 4387.325000000001 786.24Q4403.05 794.38 4414.335000000001 808.995Q4425.620000000001 823.61 4425.620000000001 845.44Q4425.620000000001 878.74 4401.015000000001 898.35Q4376.410000000001 917.96 4333.860000000001 917.96Q4305.000000000001 917.96 4283.540000000001 908.71Q4262.080000000001 899.46 4250.425000000001 882.81Q4238.77 866.16 4238.77 843.59Z M4466.6900000000005 831.01V660.44Q4466.6900000000005 658.5899999999999 4467.985000000001 657.295Q4469.280000000001 656.0 4471.13 656.0H4505.170000000001Q4507.02 656.0 4508.3150000000005 657.295Q4509.610000000001 658.5899999999999 4509.610000000001 660.44V831.75Q4509.610000000001 853.58 4523.300000000001 867.27Q4536.990000000001 880.96 4559.56 880.96Q4582.13 880.96 4595.82 867.27Q4609.51 853.58 4609.51 831.75V660.44Q4609.51 658.5899999999999 4610.805 657.295Q4612.1 656.0 4613.950000000001 656.0H4647.990000000001Q4649.84 656.0 4651.135 657.295Q4652.43 658.5899999999999 4652.43 660.44V831.01Q4652.43 856.91 4640.960000000001 876.7049999999999Q4629.490000000001 896.5 4608.400000000001 907.23Q4587.31 917.96 4559.56 917.96Q4532.18 917.96 4511.09 907.23Q4490.000000000001 896.5 4478.345000000001 876.7049999999999Q4466.6900000000005 856.91 4466.6900000000005 831.01Z M4704.2300000000005 910.56V660.44Q4704.2300000000005 658.5899999999999 4705.525000000001 657.295Q4706.820000000001 656.0 4708.67 656.0H4742.71Q4744.56 656.0 4745.8550000000005 657.295Q4747.150000000001 658.5899999999999 4747.150000000001 660.44V876.15Q4747.150000000001 878.0 4749.0 878.0H4872.95Q4874.8 878.0 4876.095 879.2950000000001Q4877.39 880.59 4877.39 882.44V910.56Q4877.39 912.41 4876.095 913.7049999999999Q4874.8 915.0 4872.95 915.0H4708.67Q4706.820000000001 915.0 4705.525000000001 913.7049999999999Q4704.2300000000005 912.41 4704.2300000000005 910.56Z M5090.14 660.44V688.9300000000001Q5090.14 690.78 5088.845000000001 692.075Q5087.550000000001 693.37 5085.700000000001 693.37H5017.620000000001Q5015.77 693.37 5015.77 695.22V910.56Q5015.77 912.41 5014.475 913.7049999999999Q5013.18 915.0 5011.330000000001 915.0H4977.290000000001Q4975.4400000000005 915.0 4974.145 913.7049999999999Q4972.85 912.41 4972.85 910.56V695.22Q4972.85 693.37 4971.000000000001 693.37H4905.510000000001Q4903.660000000001 693.37 4902.365000000001 692.075Q4901.070000000001 690.78 4901.070000000001 688.9300000000001V660.44Q4901.070000000001 658.5899999999999 4902.365000000001 657.295Q4903.660000000001 656.0 4905.510000000001 656.0H5085.700000000001Q5087.550000000001 656.0 5088.845000000001 657.295Q5090.14 658.5899999999999 5090.14 660.44Z M5123.4400000000005 827.6800000000001V743.3199999999999Q5123.4400000000005 716.6800000000001 5135.280000000001 696.145Q5147.12 675.61 5168.395 664.325Q5189.67 653.04 5217.42 653.04Q5245.54 653.04 5266.8150000000005 664.325Q5288.09 675.61 5299.93 696.145Q5311.77 716.6800000000001 5311.77 743.3199999999999V827.6800000000001Q5311.77 854.69 5299.93 875.4100000000001Q5288.09 896.13 5266.8150000000005 907.415Q5245.54 918.7 5217.42 918.7Q5189.67 918.7 5168.21 907.415Q5146.75 896.13 5135.095 875.4100000000001Q5123.4400000000005 854.69 5123.4400000000005 827.6800000000001ZM5268.85 829.16V742.95Q5268.85 718.9 5254.790000000001 704.47Q5240.7300000000005 690.04 5217.42 690.04Q5194.4800000000005 690.04 5180.42 704.47Q5166.360000000001 718.9 5166.360000000001 742.95V829.16Q5166.360000000001 852.84 5180.42 867.27Q5194.4800000000005 881.7 5217.42 881.7Q5240.7300000000005 881.7 5254.790000000001 867.27Q5268.85 852.84 5268.85 829.16Z M5499.7300000000005 911.67 5450.89 805.11Q5450.150000000001 803.63 5448.670000000001 803.63H5404.27Q5402.420000000001 803.63 5402.420000000001 805.48V910.56Q5402.420000000001 912.41 5401.125000000001 913.7049999999999Q5399.830000000001 915.0 5397.9800000000005 915.0H5363.9400000000005Q5362.090000000001 915.0 5360.795000000001 913.7049999999999Q5359.500000000001 912.41 5359.500000000001 910.56V660.44Q5359.500000000001 658.5899999999999 5360.795000000001 657.295Q5362.090000000001 656.0 5363.9400000000005 656.0H5465.6900000000005Q5488.260000000001 656.0 5505.6500000000015 665.435Q5523.040000000001 674.87 5532.660000000001 692.075Q5542.280000000001 709.28 5542.280000000001 731.48Q5542.280000000001 757.01 5529.145 774.9549999999999Q5516.010000000001 792.9 5492.700000000001 799.9300000000001Q5491.960000000001 799.9300000000001 5491.59 800.6700000000001Q5491.22 801.41 5491.590000000001 802.15L5543.760000000001 909.82Q5544.500000000001 911.3 5544.500000000001 912.04Q5544.500000000001 915.0 5540.43 915.0H5504.910000000001Q5501.210000000001 915.0 5499.7300000000005 911.67ZM5402.420000000001 694.85V768.48Q5402.420000000001 770.33 5404.27 770.33H5459.77Q5477.530000000001 770.33 5488.445000000001 759.7850000000001Q5499.360000000001 749.24 5499.360000000001 731.85Q5499.360000000001 714.46 5488.445000000001 703.73Q5477.530000000001 693.0 5459.77 693.0H5404.27Q5402.420000000001 693.0 5402.420000000001 694.85Z M5586.310000000001 910.56V660.44Q5586.310000000001 658.5899999999999 5587.605000000001 657.295Q5588.9000000000015 656.0 5590.750000000001 656.0H5624.790000000001Q5626.640000000001 656.0 5627.935000000001 657.295Q5629.230000000001 658.5899999999999 5629.230000000001 660.44V910.56Q5629.230000000001 912.41 5627.935000000001 913.7049999999999Q5626.640000000001 915.0 5624.790000000001 915.0H5590.750000000001Q5588.9000000000015 915.0 5587.605000000001 913.7049999999999Q5586.310000000001 912.41 5586.310000000001 910.56ZM5587.420000000001 627.1400000000001 5607.770000000001 589.03Q5609.250000000002 586.07 5613.3200000000015 586.07H5642.550000000001Q5645.140000000001 586.07 5646.065000000001 587.7350000000001Q5646.990000000002 589.4000000000001 5645.510000000001 591.6200000000001L5619.980000000001 629.36Q5618.130000000001 632.32 5614.800000000001 632.32H5590.380000000001Q5587.790000000002 632.32 5587.050000000001 630.84Q5586.310000000001 629.36 5587.420000000001 627.1400000000001Z M5839.02 911.3 5826.81 871.71Q5826.070000000001 870.23 5824.960000000001 870.23H5727.280000000001Q5726.170000000001 870.23 5725.43 871.71L5713.22 911.3Q5712.110000000001 915.0 5708.410000000001 915.0H5671.410000000001Q5669.1900000000005 915.0 5668.08 913.7049999999999Q5666.97 912.41 5667.710000000001 909.82L5748.000000000001 659.7Q5749.110000000001 656.0 5752.81 656.0H5799.06Q5802.760000000001 656.0 5803.870000000001 659.7L5884.530000000001 909.82Q5884.900000000001 910.56 5884.900000000001 911.67Q5884.900000000001 915.0 5880.830000000001 915.0H5843.830000000001Q5840.130000000001 915.0 5839.02 911.3ZM5738.380000000001 836.56H5813.490000000001Q5815.710000000001 836.56 5814.97 834.34L5776.860000000001 710.39Q5776.490000000001 708.91 5775.750000000001 708.91Q5775.010000000001 708.91 5774.64 710.39L5736.900000000001 834.34Q5736.530000000001 836.56 5738.380000000001 836.56Z"/>
+  </defs>
+</svg>
+
+<nav class="indice" aria-label="Secciones">
+  <a href="#portada">Portada</a><a href="#esencia">Esencia</a><a href="#voz">Voz</a><a href="#mensajes">Mensajes</a><a href="#logo">Logotipo</a><a href="#versiones">Versiones</a><a href="#uso">Uso</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#fotografia">Fotografía</a><a href="#husqvarna">Husqvarna</a><a href="#digital">Digital</a><a href="#papeleria">Papelería</a><a href="#mockups">Mockups</a>
+</nav>
+
+<section class="hoja portada" id="portada">
+  <div>
+    <svg class="logo" viewBox="20 20 5916 984" role="img" aria-label="AQ Ingeniería y Consultoría"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg>
+    <h1>Manual de identidad</h1>
+    <p class="gris" style="font-size:20px">Cómo se ve, cómo suena y cómo se usa la marca AQ Ingeniería y Consultoría.</p>
+  </div>
+  <div class="cajetin" style="margin-bottom:20px"><span><b>AQIC</b> · Chihuahua, Chih.</span><span>Versión 1 · Noviembre 2026</span><span class="num">aqic.mx</span></div>
+  <div class="franja"></div>
+</section>
+
+<section class="hoja" id="esencia">
+  <div class="cab"><span class="num">01</span><h2>Esencia</h2></div>
+  <div class="grid2">
+    <div>
+      <p class="frase">Ingeniería que construye resultados<small>Lema de la marca</small></p>
+      <p style="margin-top:18px">AQ Ingeniería y Consultoría es una firma de ingeniería civil en Chihuahua, fundada por el Ing. Álvaro Quezada A. Planeamos, administramos y construimos obra, y como <b>distribuidor autorizado Husqvarna Construction</b> surtimos el equipo profesional para hacerla.</p>
+      <p>Lo que nos distingue: el mismo equipo que entiende la obra es el que te recomienda el equipo. No vendemos máquinas por catálogo; resolvemos lo que necesita tu obra.</p>
+    </div>
+    <div>
+      <h3>Qué hacemos</h3>
+      <ul class="lista">
+        <li><b>Equipo Husqvarna Construction:</b> cortadoras, compactación, concreto, perforación, pulido y discos de diamante.</li>
+        <li><b>Administración de obra:</b> supervisión, seguridad, planeación y control de costos y tiempos.</li>
+        <li><b>Construcción:</b> obra civil, edificación, acabados, infraestructura y terracerías.</li>
+        <li><b>Arquitectura:</b> diseño, anteproyectos, planos ejecutivos y remodelaciones.</li>
+        <li><b>Topografía y drones:</b> levantamientos, volumetrías, fotogrametría y modelado 2D y 3D.</li>
+      </ul>
+      <h3 style="margin-top:18px">Para quién</h3>
+      <p>Constructoras y contratistas, desarrolladores, industria y naves, y particulares con un proyecto serio.</p>
+      <h3 style="margin-top:18px">Personalidad</h3>
+      <div class="grid4 dos chico">
+        <div class="caja"><b>Técnica</b><br>Sabe de lo que habla.</div>
+        <div class="caja"><b>Confiable</b><br>Cumple lo que dice.</div>
+        <div class="caja"><b>Directa</b><br>Sin rodeos ni adornos.</div>
+        <div class="caja"><b>Cercana</b><br>Da la cara y contesta.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">01 / Esencia</span></div>
+</section>
+
+<section class="hoja" id="voz">
+  <div class="cab"><span class="num">02</span><h2>Voz y tono</h2></div>
+  <p style="max-width:760px">Hablamos como un ingeniero de confianza: claro, concreto y con datos. Tuteamos al cliente, usamos palabras de obra y siempre terminamos con un siguiente paso.</p>
+  <div class="grid2" style="margin-top:18px">
+    <ul class="lista">
+      <li><b>Claro antes que técnico.</b> El término técnico sí, pero explicado en una línea.</li>
+      <li><b>Concreto.</b> Modelos, medidas, plazos y lugares. Nada de “soluciones integrales de excelencia”.</li>
+      <li><b>Seguro, no presumido.</b> Contamos lo que hicimos, no adjetivos sobre nosotros.</li>
+      <li><b>Siempre con acción.</b> Cada mensaje termina en algo que hacer: cotizar, mandar fotos, agendar visita.</li>
+    </ul>
+    <ul class="lista">
+      <li><b>Tono en redes:</b> directo y visual; una idea por publicación.</li>
+      <li><b>Tono en cotizaciones y correo:</b> formal, ordenado, sin emojis.</li>
+      <li><b>Tono en WhatsApp:</b> cercano y rápido; saludo, respuesta y siguiente paso.</li>
+    </ul>
+  </div>
+  <div class="sino" style="margin-top:20px">
+    <div class="si t">Sí</div><div class="no t">No</div>
+    <div class="si">“La K 970 corta concreto, asfalto y metal. ¿Qué vas a cortar? Te recomendamos el disco.”</div><div class="no">“Contamos con la más amplia gama de soluciones de corte de vanguardia.”</div>
+    <div class="si">“Muro de block en Parque Industrial Carolinas: te mandamos avance cada semana hasta entregarlo.”</div><div class="no">“Realizamos proyectos de la más alta calidad para clientes exigentes.”</div>
+    <div class="si">“Mándanos fotos del terreno y te decimos qué levantamiento necesitas.”</div><div class="no">“Contáctenos para mayor información.”</div>
+  </div>
+  <p class="chico gris" style="margin-top:8px">Cuando se publiquen medidas, plazos o montos, siempre son los reales de la obra.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">02 / Voz y tono</span></div>
+</section>
+
+<section class="hoja" id="mensajes">
+  <div class="cab"><span class="num">03</span><h2>Mensajes y frases</h2></div>
+  <div class="grid2">
+    <div>
+      <h3>Lema y mensajes base</h3>
+      <p class="frase" style="margin-top:10px">Ingeniería que construye resultados</p>
+      <ul class="lista" style="margin-top:12px">
+        <li>Construcción, administración de obra, arquitectura y topografía en Chihuahua.</li>
+        <li>Distribuidor autorizado Husqvarna Construction en Chihuahua.</li>
+        <li>El equipo correcto, a tiempo, y alguien que responda.</li>
+        <li>Un solo equipo desde el proyecto hasta la entrega.</li>
+        <li>Planeamos, presupuestamos, construimos y te informamos cada avance.</li>
+      </ul>
+      <h3 style="margin-top:18px">Llamados a la acción</h3>
+      <ul class="lista">
+        <li>Cotízalo por WhatsApp</li><li>Háblanos de tu proyecto</li><li>Cuéntanos qué necesitas</li><li>¿Buscas otro modelo? Pregúntanos</li><li>Platica con Álvaro</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ganchos Husqvarna</h3>
+      <ul class="lista">
+        <li><b>Somos distribuidor autorizado Husqvarna Construction.</b></li>
+        <li>¿Qué disco necesitas? Dinos qué vas a cortar y te ayudamos a elegir.</li>
+        <li>Busca entre más de 120 equipos y herramientas y cotiza sin salir de aqic.mx.</li>
+        <li>Lo compras con quien sabe de obra, no con un catálogo.</li>
+        <li>Corte, compactación, concreto, perforación y pulido: toda la línea en Chihuahua.</li>
+        <li>Precios especiales para afiliados a la CMIC. <span class="gris chico">(por confirmar vigencia)</span></li>
+      </ul>
+      <h3 style="margin-top:18px">Ganchos para redes</h3>
+      <ul class="lista">
+        <li>Antes y después de la obra: “Así quedó…”.</li>
+        <li>Equipo en acción: “La K 970 cortando concreto en obra”.</li>
+        <li>Consejo de obra: “3 errores al colar una losa”.</li>
+        <li>Pregunta directa: “¿Disco para concreto o para asfalto?”.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">03 / Mensajes</span></div>
+</section>
+
+<section class="hoja" id="logo">
+  <div class="cab"><span class="num">04</span><h2>Logotipo</h2></div>
+  <div class="grid2" style="align-items:center">
+    <div class="cotas">
+      <div class="x"></div>
+      <span class="mx" style="top:12px;left:50%;transform:translateX(-50%)">x</span>
+      <span class="mx" style="left:14px;top:50%;transform:translateY(-50%)">x</span>
+      <svg class="logo" viewBox="20 20 984 984" role="img" aria-label="Ícono AQ"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg>
+    </div>
+    <div>
+      <h3>Anatomía</h3>
+      <ul class="lista">
+        <li><b>Aro:</b> forma la Q de AQ y encierra a la A.</li>
+        <li><b>A:</b> trazo recto de remate plano; su pata derecha atraviesa el aro y sale por abajo.</li>
+        <li><b>Triángulo rojo:</b> el único acento de color del logo; siempre abajo a la izquierda.</li>
+        <li><b>Aire:</b> la separación entre piezas es siempre la misma; no se rellena ni se cierra.</li>
+      </ul>
+      <h3 style="margin-top:16px">Área de protección</h3>
+      <p>Alrededor del logo se deja libre como mínimo <b>x = el grosor del aro</b>. Nada de texto, bordes ni otros logos dentro de esa zona.</p>
+      <h3 style="margin-top:16px">Tamaño mínimo</h3>
+      <p>Horizontal: <b>120 px</b> en pantalla / <b>35 mm</b> impreso. Ícono solo: <b>24 px</b> / <b>8 mm</b>. Más chico se pierde el triángulo y el texto.</p>
+    </div>
+  </div>
+  <div class="lienzo" style="margin-top:22px;padding:44px 56px"><svg class="logo" viewBox="20 20 5916 984" role="img" aria-label="Logo horizontal AQ"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div>
+  <p class="etq">Logo principal · horizontal. Texto en Barlow SemiBold convertido a trazo.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">04 / Logotipo</span></div>
+</section>
+
+<section class="hoja" id="versiones">
+  <div class="cab"><span class="num">05</span><h2>Versiones</h2></div>
+  <div class="grid2">
+    <div><div class="lienzo"><svg class="logo" viewBox="20 20 5916 984" aria-label="Color sobre blanco"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">Principal · sobre blanco o gris claro</p></div>
+    <div><div class="lienzo oscuro"><svg class="logo" viewBox="20 20 5916 984" aria-label="Blanco sobre negro"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#FFFFFF"/></svg></div><p class="etq">Negativo · sobre negro carbón o foto oscura (triángulo rojo se conserva)</p></div>
+    <div><div class="lienzo"><svg class="logo" viewBox="20 20 5916 984" aria-label="Una tinta negra"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#1F2225"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">Una tinta · sellos, grabado, fax, bordado de un color</p></div>
+    <div><div class="lienzo rojo"><svg class="logo" viewBox="20 20 5916 984" aria-label="Blanco sobre rojo"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#FFFFFF"/><use href="#p-txt" fill="#FFFFFF"/></svg></div><p class="etq">Todo blanco · solo sobre rojo AQ, en piezas promocionales</p></div>
+  </div>
+  <div class="grid4 dos" style="margin-top:20px">
+    <div><div class="lienzo"><svg class="logo" viewBox="20 20 984 984" style="max-width:120px"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg></div><p class="etq">Ícono color</p></div>
+    <div><div class="lienzo oscuro"><svg class="logo" viewBox="20 20 984 984" style="max-width:120px"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#F21103"/></svg></div><p class="etq">Ícono negativo</p></div>
+    <div><div class="lienzo arena"><svg class="logo" viewBox="20 20 984 984" style="max-width:120px"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg></div><p class="etq">Sobre arena</p></div>
+    <div><div class="lienzo foto"><svg class="logo" viewBox="20 20 984 984" style="max-width:120px"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#F21103"/></svg></div><p class="etq">Sobre foto oscura</p></div>
+  </div>
+  <p class="chico gris" style="margin-top:14px">El ícono solo se usa cuando el espacio es cuadrado o chico: foto de perfil, favicon, sellos, bordado en pecho, esquinas de publicaciones.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">05 / Versiones</span></div>
+</section>
+
+<section class="hoja" id="uso">
+  <div class="cab"><span class="num">06</span><h2>Usos incorrectos</h2></div>
+  <div class="grid3">
+    <div><div class="lienzo mal"><svg class="logo" viewBox="20 20 5916 984" style="transform:scaleX(1.35)"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">No deformar ni estirar</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="20 20 5916 984"><use href="#p-aro" fill="#2b6cb0"/><use href="#p-a" fill="#2f855a"/><use href="#p-tri" fill="#d69e2e"/><use href="#p-txt" fill="#6b46c1"/></svg></div><p class="etq">No cambiar los colores</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="20 20 5916 984" style="transform:rotate(-8deg)"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">No rotar</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="20 20 5916 984" style="filter:drop-shadow(6px 6px 3px rgba(0,0,0,.6))"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">No sombras, brillos ni efectos</p></div>
+    <div><div class="lienzo mal" style="background:#8f8c86"><svg class="logo" viewBox="20 20 5916 984"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg></div><p class="etq">No sobre fondos sin contraste</p></div>
+    <div><div class="lienzo mal"><div style="font:700 34px Georgia,serif;display:flex;align-items:center;gap:12px"><svg viewBox="20 20 984 984" width="56" height="56"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg>Ingeniería y Consultoría</div></div><p class="etq">No cambiar la letra del texto</p></div>
+  </div>
+  <p style="margin-top:16px">Tampoco: rellenar el aire entre piezas, cerrar el aro, quitar o mover el triángulo, poner el logo dentro de una caja de color que no sea de la paleta, ni usar versiones bajadas de internet o capturas de pantalla.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">06 / Uso</span></div>
+</section>
+
+<section class="hoja" id="color">
+  <div class="cab"><span class="num">07</span><h2>Color</h2></div>
+  <div class="grid3">
+    <div class="muestra"><div class="c" style="background:#1F2225"></div><div class="d"><b>Negro carbón</b>HEX #1F2225 · RGB 31 34 37<br>CMYK 75 65 60 75 (aprox.)<br>Logo, títulos, fondos fuertes.</div></div>
+    <div class="muestra"><div class="c" style="background:#F21103"></div><div class="d"><b>Rojo AQ</b>HEX #F21103 · RGB 242 17 3<br>CMYK 0 95 100 0 (aprox.)<br>Solo acentos y botones de acción.</div></div>
+    <div class="muestra"><div class="c" style="background:#FFFFFF;border-bottom:1px solid var(--linea)"></div><div class="d"><b>Blanco</b>HEX #FFFFFF<br>Base de todo: aire y orden.</div></div>
+    <div class="muestra"><div class="c" style="background:#706C65"></div><div class="d"><b>Gris cálido</b>HEX #706C65 · RGB 112 108 101<br>Textos secundarios, datos.</div></div>
+    <div class="muestra"><div class="c" style="background:#9C9C9A"></div><div class="d"><b>Gris medio</b>HEX #9C9C9A · RGB 156 156 154<br>Líneas, íconos, detalles.</div></div>
+    <div class="muestra"><div class="c" style="background:#C0C1BB"></div><div class="d"><b>Gris concreto</b>HEX #C0C1BB · RGB 192 193 187<br>Fondos suaves y separadores.</div></div>
+    <div class="muestra"><div class="c" style="background:#B2A18B"></div><div class="d"><b>Arena</b>HEX #B2A18B · RGB 178 161 139<br>Fondos cálidos, temas de terreno y topografía.</div></div>
+  </div>
+  <h3 style="margin-top:22px">Proporción</h3>
+  <div class="proporcion"><div style="flex:60;background:#fff"></div><div style="flex:25;background:#1F2225"></div><div style="flex:10;background:#C0C1BB"></div><div style="flex:5;background:#F21103"></div></div>
+  <p class="chico gris">60% blanco · 25% negro carbón · 10% grises y arena · 5% rojo. El rojo es escaso a propósito: si todo es rojo, nada destaca.</p>
+  <p class="chico gris">Los valores CMYK son una guía; antes de imprimir en volumen se pide prueba de color a la imprenta.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">07 / Color</span></div>
+</section>
+
+<section class="hoja" id="tipografia">
+  <div class="cab"><span class="num">08</span><h2>Tipografía</h2></div>
+  <div class="grid2">
+    <div class="caja">
+      <p class="etq" style="margin:0 0 8px">Títulos · Oswald</p>
+      <div class="especimen osw" style="font-weight:700">AQ 970</div>
+      <p class="osw" style="font-size:22px;text-transform:uppercase;font-weight:600;margin-top:12px">Ingeniería que construye resultados</p>
+      <p class="chico gris">Siempre en MAYÚSCULAS. Pesos 500 a 700. Para títulos, cifras grandes, nombres de equipo y frases cortas.</p>
+    </div>
+    <div class="caja">
+      <p class="etq" style="margin:0 0 8px">Texto · Barlow</p>
+      <div class="especimen bar" style="font-weight:600">Aa Ññ</div>
+      <p class="bar" style="font-size:17px;margin-top:12px">Planeamos, presupuestamos, construimos y te informamos cada avance. Distribuidor autorizado Husqvarna Construction en Chihuahua.</p>
+      <p class="chico gris">Mayúsculas y minúsculas. Regular 400 para texto, SemiBold 600 para destacar y botones. El texto del logo también es Barlow.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">Jerarquía</h3>
+  <div class="caja">
+    <div class="osw" style="font-size:44px;font-weight:700;text-transform:uppercase;line-height:1">Título · Oswald 700</div>
+    <div class="osw" style="font-size:24px;font-weight:600;text-transform:uppercase;margin-top:8px">Subtítulo · Oswald 600</div>
+    <div class="bar" style="font-size:17px;margin-top:8px">Texto corrido · Barlow 400, 16–18 px en pantalla, 10–11 pt impreso.</div>
+    <div class="bar" style="font-size:13px;color:var(--gc);margin-top:6px">Notas y datos · Barlow 400, gris cálido.</div>
+  </div>
+  <p class="chico gris" style="margin-top:10px">Las dos son gratuitas (Google Fonts) y funcionan en Canva, Word y la web. Si no están disponibles: Arial Narrow para títulos y Arial para texto.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">08 / Tipografía</span></div>
+</section>
+
+<section class="hoja" id="fotografia">
+  <div class="cab"><span class="num">09</span><h2>Materiales y fotografía</h2></div>
+  <p style="max-width:780px">La marca se apoya en la textura real de la obra. Estos materiales definen los fondos, las texturas y el tipo de foto que usamos.</p>
+  <div class="grid4 dos" style="margin-top:16px">
+    <div class="mat concreto"><span>Concreto</span></div><div class="mat piedra"><span>Piedra</span></div><div class="mat grava"><span>Grava y terreno</span></div><div class="mat block"><span>Block</span></div>
+    <div class="mat acero"><span>Acero</span></div><div class="mat madera"><span>Madera</span></div><div class="mat cielo"><span>Cielo de Chihuahua</span></div><div class="mat chaleco"><span>Equipo de seguridad</span></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div>
+      <h3>Sí</h3>
+      <ul class="lista"><li>Obra real de AQ: antes, durante y después.</li><li>Personas trabajando, con equipo de seguridad.</li><li>Equipo Husqvarna en uso, no solo de catálogo.</li><li>Luz natural, cielo de Chihuahua, encuadre limpio.</li><li>Álvaro en obra: la cara de la marca.</li></ul>
+    </div>
+    <div>
+      <h3>No</h3>
+      <ul class="lista"><li>Fotos de banco que no son obras de AQ.</li><li>Gente sin casco ni chaleco en obra.</li><li>Filtros de color, viñetas o exceso de saturación.</li><li>Placas, logos de clientes o datos sin permiso.</li></ul>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">09 / Fotografía</span></div>
+</section>
+
+<section class="hoja" id="husqvarna">
+  <div class="cab"><span class="num">10</span><h2>Co-marca Husqvarna</h2></div>
+  <p style="max-width:800px">AQ es distribuidor autorizado de Husqvarna Construction. En todo lo que publica AQ, <b>AQ es la marca principal</b> y Husqvarna aparece como respaldo.</p>
+  <div class="lienzo" style="margin-top:16px;padding:34px">
+    <div class="comarca">
+      <svg viewBox="20 20 5916 984" style="width:420px;max-width:100%"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg>
+      <div class="sep"></div>
+      <div><div class="husq"><i>H</i>Husqvarna</div><div class="chico gris" style="margin-top:4px">Distribuidor autorizado</div></div>
+    </div>
+  </div>
+  <p class="etq">Composición de ejemplo: el logo de Husqvarna aquí es solo un marcador; en piezas reales se usa el archivo oficial que entrega Husqvarna.</p>
+  <div class="grid2" style="margin-top:14px">
+    <ul class="lista">
+      <li>AQ siempre primero (a la izquierda o arriba) y más grande.</li>
+      <li>Husqvarna a <b>no más del 70%</b> del tamaño del logo AQ, separado por una línea vertical gris.</li>
+      <li>Siempre acompañado de “Distribuidor autorizado”.</li>
+      <li>El logo de Husqvarna no se modifica, no se recolorea y se respeta su área libre (manual de Husqvarna).</li>
+    </ul>
+    <ul class="lista">
+      <li>El azul <b>#273A60</b> y el naranja de Husqvarna se usan <b>solo dentro de contenido de equipo</b> (sección de equipos del sitio, publicaciones de producto), nunca en piezas institucionales de AQ.</li>
+      <li>Los botones de acción siguen en rojo AQ: quien atiende es AQ.</li>
+      <li>En publicaciones de equipo: foto del equipo + logo AQ en la esquina + sello “Distribuidor autorizado Husqvarna”.</li>
+    </ul>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">10 / Husqvarna</span></div>
+</section>
+
+<section class="hoja" id="digital">
+  <div class="cab"><span class="num">11</span><h2>Digital</h2></div>
+  <div class="grid3">
+    <div>
+      <div class="post">
+        <svg class="marca" viewBox="20 20 5916 984"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#FFFFFF"/></svg>
+        <h4>Ingeniería que construye resultados</h4>
+        <span class="boton">Cotiza por WhatsApp</span>
+      </div>
+      <p class="etq">Publicación 4:5 (1080 × 1350) · institucional</p>
+    </div>
+    <div>
+      <div class="post blanco">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="chico" style="font-weight:600;color:#273a60">Distribuidor autorizado Husqvarna</span><svg class="marca ic" viewBox="20 20 984 984"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg></div>
+        <div style="flex:1;margin:12px 0;border-radius:3px;background:linear-gradient(135deg,#f4f4f2,#e3e2de);display:grid;place-items:center;color:var(--gc);font-size:13px">foto del equipo</div>
+        <h4>K 970<br><span style="font-size:16px;font-weight:500">Cortadora de disco · corta concreto, asfalto y metal</span></h4>
+        <span class="boton" style="margin-top:10px">Cotízalo por WhatsApp</span>
+      </div>
+      <p class="etq">Publicación 4:5 · producto Husqvarna</p>
+    </div>
+    <div>
+      <div class="caja chico">
+        <h3 style="font-size:16px">Perfil de redes y WhatsApp</h3>
+        <ul class="lista">
+          <li><b>Foto de perfil:</b> ícono color sobre blanco, centrado.</li>
+          <li><b>Nombre:</b> AQ Ingeniería y Consultoría.</li>
+          <li><b>Usuario:</b> @aqic.mx en Facebook e Instagram.</li>
+          <li><b>Descripción:</b> “Ingeniería y construcción en Chihuahua · Distribuidor autorizado Husqvarna Construction · Cotiza por WhatsApp”.</li>
+          <li><b>Liga:</b> aqic.mx</li>
+        </ul>
+        <h3 style="font-size:16px;margin-top:10px">Firma de correo</h3>
+        <p>Logo horizontal, nombre en negritas, puesto, WhatsApp, correo y aqic.mx. Sin frases motivacionales ni imágenes extra.</p>
+        <h3 style="font-size:16px;margin-top:10px">Sitio</h3>
+        <p>aqic.mx: encabezado blanco con logo color, títulos Oswald, botones rojos; la sección de equipos en azul Husqvarna.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">11 / Digital</span></div>
+</section>
+
+<section class="hoja" id="papeleria">
+  <div class="cab"><span class="num">12</span><h2>Cotización y papelería</h2></div>
+  <div class="grid2">
+    <div class="coti">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <svg viewBox="20 20 5916 984" style="width:230px"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg>
+        <div style="text-align:right"><div class="osw" style="font-size:20px;font-weight:600">COTIZACIÓN</div><div class="gris">No. AQ-0000 · fecha</div></div>
+      </div>
+      <div style="border-top:3px solid var(--negro);margin-top:12px;padding-top:8px" class="gris">Cliente · obra · contacto</div>
+      <table><thead><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Importe</th></tr></thead>
+      <tbody><tr><td>Concepto de ejemplo 1</td><td class="n">1</td><td class="n">$0.00</td></tr><tr><td>Concepto de ejemplo 2</td><td class="n">1</td><td class="n">$0.00</td></tr><tr><td>Concepto de ejemplo 3</td><td class="n">1</td><td class="n">$0.00</td></tr></tbody></table>
+      <div class="total"><span>TOTAL</span><b>$0.00</b></div>
+      <div class="gris" style="margin-top:12px;border-top:1px solid var(--linea);padding-top:8px">Condiciones · vigencia · datos bancarios · WhatsApp 614 295 9390 · gerencia@aqic.mx · aqic.mx</div>
+    </div>
+    <div>
+      <ul class="lista">
+        <li>Encabezado: logo horizontal a la izquierda, “COTIZACIÓN” y folio a la derecha.</li>
+        <li>Línea negra gruesa debajo del encabezado; tablas con líneas finas grises.</li>
+        <li>El rojo solo en el <b>total</b>.</li>
+        <li>Pie con contacto completo y condiciones.</li>
+        <li>Títulos en Oswald, cifras y texto en Barlow.</li>
+      </ul>
+      <div class="grid2" style="margin-top:16px">
+        <div><div class="tarjeta"><svg viewBox="20 20 5916 984" style="width:100%"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/><use href="#p-txt" fill="#1F2225"/></svg><div class="chico"><b>Ing. Álvaro Quezada A.</b><br>614 295 9390 · aqic.mx</div></div><p class="etq">Tarjeta · frente</p></div>
+        <div><div class="tarjeta osc"><svg viewBox="20 20 984 984" style="width:50px"><use href="#p-aro" fill="#FFFFFF"/><use href="#p-a" fill="#FFFFFF"/><use href="#p-tri" fill="#F21103"/></svg><div class="osw" style="font-size:17px;text-transform:uppercase;line-height:1.1">Ingeniería que construye resultados</div></div><p class="etq">Tarjeta · reverso</p></div>
+      </div>
+      <p class="chico gris" style="margin-top:10px">Tarjeta 9 × 5 cm. Hoja membretada carta: logo arriba a la izquierda, contacto en el pie, margen de 2.5 cm.</p>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">12 / Papelería</span></div>
+</section>
+
+<section class="hoja" id="mockups">
+  <div class="cab"><span class="num">13</span><h2>Aplicaciones</h2></div>
+  <div class="vacio"><div><h3>Mockups de aplicaciones</h3><p>Aquí va la imagen con las aplicaciones de la marca (uniforme, casco, camioneta, letrero de obra, tarjetas). Se genera con Gemini a partir de este manual.</p></div></div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">13 / Aplicaciones</span></div>
+</section>
+
+<section class="hoja portada" style="min-height:520px">
+  <div style="max-width:420px"><svg class="logo" viewBox="20 20 984 984"><use href="#p-aro" fill="#1F2225"/><use href="#p-a" fill="#1F2225"/><use href="#p-tri" fill="#F21103"/></svg></div>
+  <div>
+    <p class="osw" style="font-size:28px;text-transform:uppercase;font-weight:600">Ingeniería que construye resultados</p>
+    <p>WhatsApp 614 295 9390 · gerencia@aqic.mx · aqic.mx · Chihuahua, Chih.</p>
+    <p class="chico gris">Archivos del logo (SVG y PNG): repositorio Srabex/aqic, carpeta diseno/marca. Manual v1 preparado por Asesor Sebas, noviembre 2026.</p>
+  </div>
+  <div class="franja"></div>
+</section>
+</body>
+</html>

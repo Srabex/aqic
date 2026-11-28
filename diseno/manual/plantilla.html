@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de identidad AQIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico, directo, de obra. IDEA: plano de ingeniería: hojas con cuadro de datos y cotas.
+   PICTURE: el logo grande con sus cotas de construcción. COLOUR and TYPE: blanco, negro carbón, rojo AQ solo de acento; Oswald + Barlow.
+   LAYOUT: una hoja por tema, apiladas; se imprime una hoja por página. */
+:root{--negro:#1F2225;--rojo:#F21103;--gc:#706C65;--gl:#C0C1BB;--arena:#B2A18B;--gm:#9C9C9A;--papel:#fff;--fondo:#ECEBE7;--linea:#D9D8D3;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--negro);font:16px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600;text-transform:uppercase}
+h3{font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+p{margin:0 0 10px}
+.indice{position:sticky;top:0;z-index:5;background:var(--negro);display:flex;gap:4px;overflow-x:auto;padding:8px max(3vw,12px)}
+.indice a{flex:none;color:#fff;text-decoration:none;font:500 14px Barlow,sans-serif;padding:8px 12px;border-radius:3px;opacity:.85}
+.indice a:hover{background:#34383c;opacity:1}
+.hoja{background:var(--papel);max-width:1120px;margin:28px auto;padding:clamp(24px,4vw,56px);position:relative;box-shadow:0 2px 14px rgba(0,0,0,.08);min-height:620px}
+.cajetin{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:2px solid var(--negro);margin-top:36px;padding-top:10px;font-size:13px;color:var(--gc)}
+.cajetin b{color:var(--negro);font-weight:600}
+.num{font:600 13px Oswald,sans-serif;color:var(--rojo)}
+.cab{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.cab .num{font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.caja{border:1px solid var(--linea);border-radius:3px;padding:18px}
+.gris{color:var(--gc)}
+.chico{font-size:14px}
+svg.logo{display:block;width:100%;height:auto}
+.f-negro{fill:var(--negro)}.f-rojo{fill:var(--rojo)}.f-blanco{fill:#fff}
+/* portada */
+.portada{min-height:700px;display:flex;flex-direction:column;justify-content:space-between;background:var(--papel)}
+.portada .logo{max-width:760px}
+.portada h1{font-size:clamp(44px,7vw,86px);text-transform:uppercase;font-weight:700;margin-top:40px}
+.portada .franja{position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--negro)}
+.portada .franja::after{content:"";position:absolute;left:0;bottom:0;width:90px;height:14px;background:var(--rojo)}
+/* frases */
+.frase{font:600 clamp(22px,2.6vw,30px)/1.15 Oswald,sans-serif;text-transform:uppercase;padding:16px 18px;border-left:5px solid var(--rojo);background:#F6F6F4}
+.frase small{display:block;font:500 13px Barlow,sans-serif;text-transform:none;color:var(--gc);margin-top:6px}
+.sino{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--linea)}
+.sino div{padding:12px 14px;border-bottom:1px solid var(--linea)}
+.sino .si{border-right:1px solid var(--linea)}
+.sino .t{font:600 14px Oswald,sans-serif;text-transform:uppercase}
+.sino .si.t{color:#0d7a3a}.sino .no.t{color:var(--rojo)}
+.lista{margin:0;padding-left:18px}.lista li{margin:4px 0}
+/* logo */
+.lienzo{position:relative;background:#fff;border:1px solid var(--linea);padding:40px;display:grid;place-items:center}
+.lienzo.oscuro{background:var(--negro);border-color:var(--negro)}
+.lienzo.rojo{background:var(--rojo);border-color:var(--rojo)}
+.lienzo.arena{background:var(--arena);border-color:var(--arena)}
+.lienzo.foto{background:linear-gradient(135deg,#6f6a62,#3a3c3e 55%,#1f2225)}
+.etq{font:600 12px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gc);margin-top:8px}
+.cotas{position:relative;padding:44px}
+.cotas .x{position:absolute;inset:0;border:2px dashed var(--rojo);pointer-events:none}
+.cotas .mx{position:absolute;font:600 13px Oswald,sans-serif;color:var(--rojo)}
+.mal{position:relative}
+.mal::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2px),var(--rojo) calc(50% - 2px),var(--rojo) calc(50% + 2px),transparent calc(50% + 2px));opacity:.85}
+/* color */
+.muestra{border-radius:3px;overflow:hidden;border:1px solid var(--linea)}
+.muestra .c{height:120px}
+.muestra .d{padding:10px 12px;font-size:13px;line-height:1.45}
+.muestra b{display:block;font:600 16px Oswald,sans-serif;text-transform:uppercase}
+.proporcion{display:flex;height:46px;border-radius:3px;overflow:hidden;border:1px solid var(--linea);margin:10px 0 6px}
+/* tipo */
+.especimen{font-size:clamp(60px,9vw,120px);line-height:.95}
+.osw{font-family:Oswald,sans-serif}.bar{font-family:Barlow,sans-serif}
+/* materiales */
+.mat{aspect-ratio:1;border-radius:3px;position:relative;overflow:hidden}
+.mat span{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);font:600 12px Oswald,sans-serif;text-transform:uppercase;padding:3px 7px;border-radius:2px}
+.concreto{background:radial-gradient(circle at 20% 30%,#cfcfca 0 2px,transparent 3px) 0 0/22px 22px,radial-gradient(circle at 70% 60%,#b9b8b2 0 1.5px,transparent 2.5px) 0 0/17px 17px,#d8d7d2}
+.piedra{background:radial-gradient(ellipse at 30% 40%,#8a6f62 0 18%,transparent 19%) 0 0/60px 48px,radial-gradient(ellipse at 70% 70%,#6e5348 0 20%,transparent 21%) 0 0/54px 44px,#5d4a42}
+.grava{background:radial-gradient(circle,#a79a88 0 2px,transparent 3px) 0 0/9px 9px,radial-gradient(circle,#7d7465 0 2px,transparent 3px) 4px 5px/11px 11px,#c8bba8}
+.block{background:linear-gradient(#9aa0a6 2px,transparent 2px) 0 0/100% 34px,linear-gradient(90deg,#9aa0a6 2px,transparent 2px) 0 0/70px 100%,#c9ccce}
+.acero{background:repeating-linear-gradient(135deg,#7f8a93 0 6px,#5c666e 6px 9px),#6b757c}
+.madera{background:repeating-linear-gradient(100deg,#d9b98a 0 10px,#c9a473 10px 13px,#e1c497 13px 22px)}
+.cielo{background:linear-gradient(#3f7fd0,#8fbbe8)}
+.chaleco{background:linear-gradient(90deg,transparent 40%,#e8eaea 40% 52%,transparent 52%),#f06a10}
+/* co-marca */
+.comarca{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.husq{display:inline-flex;align-items:center;gap:8px;font:700 22px Arial,sans-serif;color:#273a60;letter-spacing:-.01em}
+.husq i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;background:#273a60;color:#fff;font:700 18px Arial;font-style:normal}
+.sep{width:2px;align-self:stretch;background:var(--linea)}
+/* aplicaciones */
+.tel{width:240px;max-width:100%;margin:0 auto;border:10px solid #111;border-radius:30px;overflow:hidden;background:#fff}
+.post{aspect-ratio:4/5;background:var(--negro);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;border-radius:3px;position:relative;overflow:hidden}
+.post.blanco{background:#fff;color:var(--negro);border:1px solid var(--linea)}
+.post h4{font:700 26px/1.02 Oswald,sans-serif;text-transform:uppercase;margin:0}
+.post .boton{align-self:flex-start;background:var(--rojo);color:#fff;font:600 13px Barlow,sans-serif;padding:7px 12px;border-radius:3px}
+.post .marca{width:120px}
+.post .marca.ic{width:40px}
+.coti{border:1px solid var(--linea);padding:22px;font-size:13px;background:#fff}
+.coti table{width:100%;border-collapse:collapse;margin:12px 0}
+.coti th{text-align:left;font:600 12px Oswald,sans-serif;text-transform:uppercase;border-bottom:2px solid var(--negro);padding:6px 4px}
+.coti td{border-bottom:1px solid var(--linea);padding:6px 4px}
+.coti td.n,.coti th.n{text-align:right;white-space:nowrap}
+.coti .total{display:flex;justify-content:flex-end;gap:16px;font:600 18px Oswald,sans-serif}
+.coti .total b{color:var(--rojo)}
+.tarjeta{aspect-ratio:9/5;border-radius:4px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--linea);background:#fff}
+.tarjeta.osc{background:var(--negro);color:#fff;border-color:var(--negro)}
+.vacio{border:2px dashed var(--gl);border-radius:4px;min-height:300px;display:grid;place-items:center;text-align:center;color:var(--gc);padding:24px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:minmax(0,1fr)}.grid4.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.sino{grid-template-columns:minmax(0,1fr)}.sino .si{border-right:0}.hoja{margin:14px 8px}}
+@media print{body{background:#fff}.indice{display:none}.hoja{box-shadow:none;margin:0;max-width:none;page-break-after:always;min-height:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="p-aro" d="{{ARO}}"/>
+    <path id="p-a" d="{{A}}"/>
+    <path id="p-tri" d="{{TRI}}"/>
+    <path id="p-txt" d="{{TXT}}"/>
+  </defs>
+</svg>
+
+<nav class="indice" aria-label="Secciones">
+  <a href="#portada">Portada</a><a href="#esencia">Esencia</a><a href="#voz">Voz</a><a href="#mensajes">Mensajes</a><a href="#logo">Logotipo</a><a href="#versiones">Versiones</a><a href="#uso">Uso</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#fotografia">Fotografía</a><a href="#husqvarna">Husqvarna</a><a href="#digital">Digital</a><a href="#papeleria">Papelería</a><a href="#mockups">Mockups</a>
+</nav>
+
+<section class="hoja portada" id="portada">
+  <div>
+    <svg class="logo" viewBox="{{VB_H}}" role="img" aria-label="AQ Ingeniería y Consultoría">{{LOGO_H}}</svg>
+    <h1>Manual de identidad</h1>
+    <p class="gris" style="font-size:20px">Cómo se ve, cómo suena y cómo se usa la marca AQ Ingeniería y Consultoría.</p>
+  </div>
+  <div class="cajetin" style="margin-bottom:20px"><span><b>AQIC</b> · Chihuahua, Chih.</span><span>Versión 1 · Noviembre 2026</span><span class="num">aqic.mx</span></div>
+  <div class="franja"></div>
+</section>
+
+<section class="hoja" id="esencia">
+  <div class="cab"><span class="num">01</span><h2>Esencia</h2></div>
+  <div class="grid2">
+    <div>
+      <p class="frase">Ingeniería que construye resultados<small>Lema de la marca</small></p>
+      <p style="margin-top:18px">AQ Ingeniería y Consultoría es una firma de ingeniería civil en Chihuahua, fundada por el Ing. Álvaro Quezada A. Planeamos, administramos y construimos obra, y como <b>distribuidor autorizado Husqvarna Construction</b> surtimos el equipo profesional para hacerla.</p>
+      <p>Lo que nos distingue: el mismo equipo que entiende la obra es el que te recomienda el equipo. No vendemos máquinas por catálogo; resolvemos lo que necesita tu obra.</p>
+    </div>
+    <div>
+      <h3>Qué hacemos</h3>
+      <ul class="lista">
+        <li><b>Equipo Husqvarna Construction:</b> cortadoras, compactación, concreto, perforación, pulido y discos de diamante.</li>
+        <li><b>Administración de obra:</b> supervisión, seguridad, planeación y control de costos y tiempos.</li>
+        <li><b>Construcción:</b> obra civil, edificación, acabados, infraestructura y terracerías.</li>
+        <li><b>Arquitectura:</b> diseño, anteproyectos, planos ejecutivos y remodelaciones.</li>
+        <li><b>Topografía y drones:</b> levantamientos, volumetrías, fotogrametría y modelado 2D y 3D.</li>
+      </ul>
+      <h3 style="margin-top:18px">Para quién</h3>
+      <p>Constructoras y contratistas, desarrolladores, industria y naves, y particulares con un proyecto serio.</p>
+      <h3 style="margin-top:18px">Personalidad</h3>
+      <div class="grid4 dos chico">
+        <div class="caja"><b>Técnica</b><br>Sabe de lo que habla.</div>
+        <div class="caja"><b>Confiable</b><br>Cumple lo que dice.</div>
+        <div class="caja"><b>Directa</b><br>Sin rodeos ni adornos.</div>
+        <div class="caja"><b>Cercana</b><br>Da la cara y contesta.</div>
+      </div>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">01 / Esencia</span></div>
+</section>
+
+<section class="hoja" id="voz">
+  <div class="cab"><span class="num">02</span><h2>Voz y tono</h2></div>
+  <p style="max-width:760px">Hablamos como un ingeniero de confianza: claro, concreto y con datos. Tuteamos al cliente, usamos palabras de obra y siempre terminamos con un siguiente paso.</p>
+  <div class="grid2" style="margin-top:18px">
+    <ul class="lista">
+      <li><b>Claro antes que técnico.</b> El término técnico sí, pero explicado en una línea.</li>
+      <li><b>Concreto.</b> Modelos, medidas, plazos y lugares. Nada de “soluciones integrales de excelencia”.</li>
+      <li><b>Seguro, no presumido.</b> Contamos lo que hicimos, no adjetivos sobre nosotros.</li>
+      <li><b>Siempre con acción.</b> Cada mensaje termina en algo que hacer: cotizar, mandar fotos, agendar visita.</li>
+    </ul>
+    <ul class="lista">
+      <li><b>Tono en redes:</b> directo y visual; una idea por publicación.</li>
+      <li><b>Tono en cotizaciones y correo:</b> formal, ordenado, sin emojis.</li>
+      <li><b>Tono en WhatsApp:</b> cercano y rápido; saludo, respuesta y siguiente paso.</li>
+    </ul>
+  </div>
+  <div class="sino" style="margin-top:20px">
+    <div class="si t">Sí</div><div class="no t">No</div>
+    <div class="si">“La K 970 corta concreto, asfalto y metal. ¿Qué vas a cortar? Te recomendamos el disco.”</div><div class="no">“Contamos con la más amplia gama de soluciones de corte de vanguardia.”</div>
+    <div class="si">“Muro de block en Parque Industrial Carolinas: te mandamos avance cada semana hasta entregarlo.”</div><div class="no">“Realizamos proyectos de la más alta calidad para clientes exigentes.”</div>
+    <div class="si">“Mándanos fotos del terreno y te decimos qué levantamiento necesitas.”</div><div class="no">“Contáctenos para mayor información.”</div>
+  </div>
+  <p class="chico gris" style="margin-top:8px">Cuando se publiquen medidas, plazos o montos, siempre son los reales de la obra.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">02 / Voz y tono</span></div>
+</section>
+
+<section class="hoja" id="mensajes">
+  <div class="cab"><span class="num">03</span><h2>Mensajes y frases</h2></div>
+  <div class="grid2">
+    <div>
+      <h3>Lema y mensajes base</h3>
+      <p class="frase" style="margin-top:10px">Ingeniería que construye resultados</p>
+      <ul class="lista" style="margin-top:12px">
+        <li>Construcción, administración de obra, arquitectura y topografía en Chihuahua.</li>
+        <li>Distribuidor autorizado Husqvarna Construction en Chihuahua.</li>
+        <li>El equipo correcto, a tiempo, y alguien que responda.</li>
+        <li>Un solo equipo desde el proyecto hasta la entrega.</li>
+        <li>Planeamos, presupuestamos, construimos y te informamos cada avance.</li>
+      </ul>
+      <h3 style="margin-top:18px">Llamados a la acción</h3>
+      <ul class="lista">
+        <li>Cotízalo por WhatsApp</li><li>Háblanos de tu proyecto</li><li>Cuéntanos qué necesitas</li><li>¿Buscas otro modelo? Pregúntanos</li><li>Platica con Álvaro</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Ganchos Husqvarna</h3>
+      <ul class="lista">
+        <li><b>Somos distribuidor autorizado Husqvarna Construction.</b></li>
+        <li>¿Qué disco necesitas? Dinos qué vas a cortar y te ayudamos a elegir.</li>
+        <li>Busca entre más de 120 equipos y herramientas y cotiza sin salir de aqic.mx.</li>
+        <li>Lo compras con quien sabe de obra, no con un catálogo.</li>
+        <li>Corte, compactación, concreto, perforación y pulido: toda la línea en Chihuahua.</li>
+        <li>Precios especiales para afiliados a la CMIC. <span class="gris chico">(por confirmar vigencia)</span></li>
+      </ul>
+      <h3 style="margin-top:18px">Ganchos para redes</h3>
+      <ul class="lista">
+        <li>Antes y después de la obra: “Así quedó…”.</li>
+        <li>Equipo en acción: “La K 970 cortando concreto en obra”.</li>
+        <li>Consejo de obra: “3 errores al colar una losa”.</li>
+        <li>Pregunta directa: “¿Disco para concreto o para asfalto?”.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">03 / Mensajes</span></div>
+</section>
+
+<section class="hoja" id="logo">
+  <div class="cab"><span class="num">04</span><h2>Logotipo</h2></div>
+  <div class="grid2" style="align-items:center">
+    <div class="cotas">
+      <div class="x"></div>
+      <span class="mx" style="top:12px;left:50%;transform:translateX(-50%)">x</span>
+      <span class="mx" style="left:14px;top:50%;transform:translateY(-50%)">x</span>
+      <svg class="logo" viewBox="{{VB_I}}" role="img" aria-label="Ícono AQ">{{LOGO_I}}</svg>
+    </div>
+    <div>
+      <h3>Anatomía</h3>
+      <ul class="lista">
+        <li><b>Aro:</b> forma la Q de AQ y encierra a la A.</li>
+        <li><b>A:</b> trazo recto de remate plano; su pata derecha atraviesa el aro y sale por abajo.</li>
+        <li><b>Triángulo rojo:</b> el único acento de color del logo; siempre abajo a la izquierda.</li>
+        <li><b>Aire:</b> la separación entre piezas es siempre la misma; no se rellena ni se cierra.</li>
+      </ul>
+      <h3 style="margin-top:16px">Área de protección</h3>
+      <p>Alrededor del logo se deja libre como mínimo <b>x = el grosor del aro</b>. Nada de texto, bordes ni otros logos dentro de esa zona.</p>
+      <h3 style="margin-top:16px">Tamaño mínimo</h3>
+      <p>Horizontal: <b>120 px</b> en pantalla / <b>35 mm</b> impreso. Ícono solo: <b>24 px</b> / <b>8 mm</b>. Más chico se pierde el triángulo y el texto.</p>
+    </div>
+  </div>
+  <div class="lienzo" style="margin-top:22px;padding:44px 56px"><svg class="logo" viewBox="{{VB_H}}" role="img" aria-label="Logo horizontal AQ">{{LOGO_H}}</svg></div>
+  <p class="etq">Logo principal · horizontal. Texto en Barlow SemiBold convertido a trazo.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">04 / Logotipo</span></div>
+</section>
+
+<section class="hoja" id="versiones">
+  <div class="cab"><span class="num">05</span><h2>Versiones</h2></div>
+  <div class="grid2">
+    <div><div class="lienzo"><svg class="logo" viewBox="{{VB_H}}" aria-label="Color sobre blanco">{{LOGO_H}}</svg></div><p class="etq">Principal · sobre blanco o gris claro</p></div>
+    <div><div class="lienzo oscuro"><svg class="logo" viewBox="{{VB_H}}" aria-label="Blanco sobre negro">{{LOGO_H_BL}}</svg></div><p class="etq">Negativo · sobre negro carbón o foto oscura (triángulo rojo se conserva)</p></div>
+    <div><div class="lienzo"><svg class="logo" viewBox="{{VB_H}}" aria-label="Una tinta negra">{{LOGO_H_N}}</svg></div><p class="etq">Una tinta · sellos, grabado, fax, bordado de un color</p></div>
+    <div><div class="lienzo rojo"><svg class="logo" viewBox="{{VB_H}}" aria-label="Blanco sobre rojo">{{LOGO_H_B1}}</svg></div><p class="etq">Todo blanco · solo sobre rojo AQ, en piezas promocionales</p></div>
+  </div>
+  <div class="grid4 dos" style="margin-top:20px">
+    <div><div class="lienzo"><svg class="logo" viewBox="{{VB_I}}" style="max-width:120px">{{LOGO_I}}</svg></div><p class="etq">Ícono color</p></div>
+    <div><div class="lienzo oscuro"><svg class="logo" viewBox="{{VB_I}}" style="max-width:120px">{{LOGO_I_BL}}</svg></div><p class="etq">Ícono negativo</p></div>
+    <div><div class="lienzo arena"><svg class="logo" viewBox="{{VB_I}}" style="max-width:120px">{{LOGO_I}}</svg></div><p class="etq">Sobre arena</p></div>
+    <div><div class="lienzo foto"><svg class="logo" viewBox="{{VB_I}}" style="max-width:120px">{{LOGO_I_BL}}</svg></div><p class="etq">Sobre foto oscura</p></div>
+  </div>
+  <p class="chico gris" style="margin-top:14px">El ícono solo se usa cuando el espacio es cuadrado o chico: foto de perfil, favicon, sellos, bordado en pecho, esquinas de publicaciones.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">05 / Versiones</span></div>
+</section>
+
+<section class="hoja" id="uso">
+  <div class="cab"><span class="num">06</span><h2>Usos incorrectos</h2></div>
+  <div class="grid3">
+    <div><div class="lienzo mal"><svg class="logo" viewBox="{{VB_H}}" style="transform:scaleX(1.35)">{{LOGO_H}}</svg></div><p class="etq">No deformar ni estirar</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="{{VB_H}}">{{LOGO_H_MAL_COLOR}}</svg></div><p class="etq">No cambiar los colores</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="{{VB_H}}" style="transform:rotate(-8deg)">{{LOGO_H}}</svg></div><p class="etq">No rotar</p></div>
+    <div><div class="lienzo mal"><svg class="logo" viewBox="{{VB_H}}" style="filter:drop-shadow(6px 6px 3px rgba(0,0,0,.6))">{{LOGO_H}}</svg></div><p class="etq">No sombras, brillos ni efectos</p></div>
+    <div><div class="lienzo mal" style="background:#8f8c86"><svg class="logo" viewBox="{{VB_H}}">{{LOGO_H}}</svg></div><p class="etq">No sobre fondos sin contraste</p></div>
+    <div><div class="lienzo mal"><div style="font:700 34px Georgia,serif;display:flex;align-items:center;gap:12px"><svg viewBox="{{VB_I}}" width="56" height="56">{{LOGO_I}}</svg>Ingeniería y Consultoría</div></div><p class="etq">No cambiar la letra del texto</p></div>
+  </div>
+  <p style="margin-top:16px">Tampoco: rellenar el aire entre piezas, cerrar el aro, quitar o mover el triángulo, poner el logo dentro de una caja de color que no sea de la paleta, ni usar versiones bajadas de internet o capturas de pantalla.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">06 / Uso</span></div>
+</section>
+
+<section class="hoja" id="color">
+  <div class="cab"><span class="num">07</span><h2>Color</h2></div>
+  <div class="grid3">
+    <div class="muestra"><div class="c" style="background:#1F2225"></div><div class="d"><b>Negro carbón</b>HEX #1F2225 · RGB 31 34 37<br>CMYK 75 65 60 75 (aprox.)<br>Logo, títulos, fondos fuertes.</div></div>
+    <div class="muestra"><div class="c" style="background:#F21103"></div><div class="d"><b>Rojo AQ</b>HEX #F21103 · RGB 242 17 3<br>CMYK 0 95 100 0 (aprox.)<br>Solo acentos y botones de acción.</div></div>
+    <div class="muestra"><div class="c" style="background:#FFFFFF;border-bottom:1px solid var(--linea)"></div><div class="d"><b>Blanco</b>HEX #FFFFFF<br>Base de todo: aire y orden.</div></div>
+    <div class="muestra"><div class="c" style="background:#706C65"></div><div class="d"><b>Gris cálido</b>HEX #706C65 · RGB 112 108 101<br>Textos secundarios, datos.</div></div>
+    <div class="muestra"><div class="c" style="background:#9C9C9A"></div><div class="d"><b>Gris medio</b>HEX #9C9C9A · RGB 156 156 154<br>Líneas, íconos, detalles.</div></div>
+    <div class="muestra"><div class="c" style="background:#C0C1BB"></div><div class="d"><b>Gris concreto</b>HEX #C0C1BB · RGB 192 193 187<br>Fondos suaves y separadores.</div></div>
+    <div class="muestra"><div class="c" style="background:#B2A18B"></div><div class="d"><b>Arena</b>HEX #B2A18B · RGB 178 161 139<br>Fondos cálidos, temas de terreno y topografía.</div></div>
+  </div>
+  <h3 style="margin-top:22px">Proporción</h3>
+  <div class="proporcion"><div style="flex:60;background:#fff"></div><div style="flex:25;background:#1F2225"></div><div style="flex:10;background:#C0C1BB"></div><div style="flex:5;background:#F21103"></div></div>
+  <p class="chico gris">60% blanco · 25% negro carbón · 10% grises y arena · 5% rojo. El rojo es escaso a propósito: si todo es rojo, nada destaca.</p>
+  <p class="chico gris">Los valores CMYK son una guía; antes de imprimir en volumen se pide prueba de color a la imprenta.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">07 / Color</span></div>
+</section>
+
+<section class="hoja" id="tipografia">
+  <div class="cab"><span class="num">08</span><h2>Tipografía</h2></div>
+  <div class="grid2">
+    <div class="caja">
+      <p class="etq" style="margin:0 0 8px">Títulos · Oswald</p>
+      <div class="especimen osw" style="font-weight:700">AQ 970</div>
+      <p class="osw" style="font-size:22px;text-transform:uppercase;font-weight:600;margin-top:12px">Ingeniería que construye resultados</p>
+      <p class="chico gris">Siempre en MAYÚSCULAS. Pesos 500 a 700. Para títulos, cifras grandes, nombres de equipo y frases cortas.</p>
+    </div>
+    <div class="caja">
+      <p class="etq" style="margin:0 0 8px">Texto · Barlow</p>
+      <div class="especimen bar" style="font-weight:600">Aa Ññ</div>
+      <p class="bar" style="font-size:17px;margin-top:12px">Planeamos, presupuestamos, construimos y te informamos cada avance. Distribuidor autorizado Husqvarna Construction en Chihuahua.</p>
+      <p class="chico gris">Mayúsculas y minúsculas. Regular 400 para texto, SemiBold 600 para destacar y botones. El texto del logo también es Barlow.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">Jerarquía</h3>
+  <div class="caja">
+    <div class="osw" style="font-size:44px;font-weight:700;text-transform:uppercase;line-height:1">Título · Oswald 700</div>
+    <div class="osw" style="font-size:24px;font-weight:600;text-transform:uppercase;margin-top:8px">Subtítulo · Oswald 600</div>
+    <div class="bar" style="font-size:17px;margin-top:8px">Texto corrido · Barlow 400, 16–18 px en pantalla, 10–11 pt impreso.</div>
+    <div class="bar" style="font-size:13px;color:var(--gc);margin-top:6px">Notas y datos · Barlow 400, gris cálido.</div>
+  </div>
+  <p class="chico gris" style="margin-top:10px">Las dos son gratuitas (Google Fonts) y funcionan en Canva, Word y la web. Si no están disponibles: Arial Narrow para títulos y Arial para texto.</p>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">08 / Tipografía</span></div>
+</section>
+
+<section class="hoja" id="fotografia">
+  <div class="cab"><span class="num">09</span><h2>Materiales y fotografía</h2></div>
+  <p style="max-width:780px">La marca se apoya en la textura real de la obra. Estos materiales definen los fondos, las texturas y el tipo de foto que usamos.</p>
+  <div class="grid4 dos" style="margin-top:16px">
+    <div class="mat concreto"><span>Concreto</span></div><div class="mat piedra"><span>Piedra</span></div><div class="mat grava"><span>Grava y terreno</span></div><div class="mat block"><span>Block</span></div>
+    <div class="mat acero"><span>Acero</span></div><div class="mat madera"><span>Madera</span></div><div class="mat cielo"><span>Cielo de Chihuahua</span></div><div class="mat chaleco"><span>Equipo de seguridad</span></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div>
+      <h3>Sí</h3>
+      <ul class="lista"><li>Obra real de AQ: antes, durante y después.</li><li>Personas trabajando, con equipo de seguridad.</li><li>Equipo Husqvarna en uso, no solo de catálogo.</li><li>Luz natural, cielo de Chihuahua, encuadre limpio.</li><li>Álvaro en obra: la cara de la marca.</li></ul>
+    </div>
+    <div>
+      <h3>No</h3>
+      <ul class="lista"><li>Fotos de banco que no son obras de AQ.</li><li>Gente sin casco ni chaleco en obra.</li><li>Filtros de color, viñetas o exceso de saturación.</li><li>Placas, logos de clientes o datos sin permiso.</li></ul>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">09 / Fotografía</span></div>
+</section>
+
+<section class="hoja" id="husqvarna">
+  <div class="cab"><span class="num">10</span><h2>Co-marca Husqvarna</h2></div>
+  <p style="max-width:800px">AQ es distribuidor autorizado de Husqvarna Construction. En todo lo que publica AQ, <b>AQ es la marca principal</b> y Husqvarna aparece como respaldo.</p>
+  <div class="lienzo" style="margin-top:16px;padding:34px">
+    <div class="comarca">
+      <svg viewBox="{{VB_H}}" style="width:420px;max-width:100%">{{LOGO_H}}</svg>
+      <div class="sep"></div>
+      <div><div class="husq"><i>H</i>Husqvarna</div><div class="chico gris" style="margin-top:4px">Distribuidor autorizado</div></div>
+    </div>
+  </div>
+  <p class="etq">Composición de ejemplo: el logo de Husqvarna aquí es solo un marcador; en piezas reales se usa el archivo oficial que entrega Husqvarna.</p>
+  <div class="grid2" style="margin-top:14px">
+    <ul class="lista">
+      <li>AQ siempre primero (a la izquierda o arriba) y más grande.</li>
+      <li>Husqvarna a <b>no más del 70%</b> del tamaño del logo AQ, separado por una línea vertical gris.</li>
+      <li>Siempre acompañado de “Distribuidor autorizado”.</li>
+      <li>El logo de Husqvarna no se modifica, no se recolorea y se respeta su área libre (manual de Husqvarna).</li>
+    </ul>
+    <ul class="lista">
+      <li>El azul <b>#273A60</b> y el naranja de Husqvarna se usan <b>solo dentro de contenido de equipo</b> (sección de equipos del sitio, publicaciones de producto), nunca en piezas institucionales de AQ.</li>
+      <li>Los botones de acción siguen en rojo AQ: quien atiende es AQ.</li>
+      <li>En publicaciones de equipo: foto del equipo + logo AQ en la esquina + sello “Distribuidor autorizado Husqvarna”.</li>
+    </ul>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">10 / Husqvarna</span></div>
+</section>
+
+<section class="hoja" id="digital">
+  <div class="cab"><span class="num">11</span><h2>Digital</h2></div>
+  <div class="grid3">
+    <div>
+      <div class="post">
+        <svg class="marca" viewBox="{{VB_H}}">{{LOGO_H_BL}}</svg>
+        <h4>Ingeniería que construye resultados</h4>
+        <span class="boton">Cotiza por WhatsApp</span>
+      </div>
+      <p class="etq">Publicación 4:5 (1080 × 1350) · institucional</p>
+    </div>
+    <div>
+      <div class="post blanco">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="chico" style="font-weight:600;color:#273a60">Distribuidor autorizado Husqvarna</span><svg class="marca ic" viewBox="{{VB_I}}">{{LOGO_I}}</svg></div>
+        <div style="flex:1;margin:12px 0;border-radius:3px;background:linear-gradient(135deg,#f4f4f2,#e3e2de);display:grid;place-items:center;color:var(--gc);font-size:13px">foto del equipo</div>
+        <h4>K 970<br><span style="font-size:16px;font-weight:500">Cortadora de disco · corta concreto, asfalto y metal</span></h4>
+        <span class="boton" style="margin-top:10px">Cotízalo por WhatsApp</span>
+      </div>
+      <p class="etq">Publicación 4:5 · producto Husqvarna</p>
+    </div>
+    <div>
+      <div class="caja chico">
+        <h3 style="font-size:16px">Perfil de redes y WhatsApp</h3>
+        <ul class="lista">
+          <li><b>Foto de perfil:</b> ícono color sobre blanco, centrado.</li>
+          <li><b>Nombre:</b> AQ Ingeniería y Consultoría.</li>
+          <li><b>Usuario:</b> @aqic.mx en Facebook e Instagram.</li>
+          <li><b>Descripción:</b> “Ingeniería y construcción en Chihuahua · Distribuidor autorizado Husqvarna Construction · Cotiza por WhatsApp”.</li>
+          <li><b>Liga:</b> aqic.mx</li>
+        </ul>
+        <h3 style="font-size:16px;margin-top:10px">Firma de correo</h3>
+        <p>Logo horizontal, nombre en negritas, puesto, WhatsApp, correo y aqic.mx. Sin frases motivacionales ni imágenes extra.</p>
+        <h3 style="font-size:16px;margin-top:10px">Sitio</h3>
+        <p>aqic.mx: encabezado blanco con logo color, títulos Oswald, botones rojos; la sección de equipos en azul Husqvarna.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">11 / Digital</span></div>
+</section>
+
+<section class="hoja" id="papeleria">
+  <div class="cab"><span class="num">12</span><h2>Cotización y papelería</h2></div>
+  <div class="grid2">
+    <div class="coti">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <svg viewBox="{{VB_H}}" style="width:230px">{{LOGO_H}}</svg>
+        <div style="text-align:right"><div class="osw" style="font-size:20px;font-weight:600">COTIZACIÓN</div><div class="gris">No. AQ-0000 · fecha</div></div>
+      </div>
+      <div style="border-top:3px solid var(--negro);margin-top:12px;padding-top:8px" class="gris">Cliente · obra · contacto</div>
+      <table><thead><tr><th>Concepto</th><th class="n">Cant.</th><th class="n">Importe</th></tr></thead>
+      <tbody><tr><td>Concepto de ejemplo 1</td><td class="n">1</td><td class="n">$0.00</td></tr><tr><td>Concepto de ejemplo 2</td><td class="n">1</td><td class="n">$0.00</td></tr><tr><td>Concepto de ejemplo 3</td><td class="n">1</td><td class="n">$0.00</td></tr></tbody></table>
+      <div class="total"><span>TOTAL</span><b>$0.00</b></div>
+      <div class="gris" style="margin-top:12px;border-top:1px solid var(--linea);padding-top:8px">Condiciones · vigencia · datos bancarios · WhatsApp 614 295 9390 · gerencia@aqic.mx · aqic.mx</div>
+    </div>
+    <div>
+      <ul class="lista">
+        <li>Encabezado: logo horizontal a la izquierda, “COTIZACIÓN” y folio a la derecha.</li>
+        <li>Línea negra gruesa debajo del encabezado; tablas con líneas finas grises.</li>
+        <li>El rojo solo en el <b>total</b>.</li>
+        <li>Pie con contacto completo y condiciones.</li>
+        <li>Títulos en Oswald, cifras y texto en Barlow.</li>
+      </ul>
+      <div class="grid2" style="margin-top:16px">
+        <div><div class="tarjeta"><svg viewBox="{{VB_H}}" style="width:100%">{{LOGO_H}}</svg><div class="chico"><b>Ing. Álvaro Quezada A.</b><br>614 295 9390 · aqic.mx</div></div><p class="etq">Tarjeta · frente</p></div>
+        <div><div class="tarjeta osc"><svg viewBox="{{VB_I}}" style="width:50px">{{LOGO_I_BL}}</svg><div class="osw" style="font-size:17px;text-transform:uppercase;line-height:1.1">Ingeniería que construye resultados</div></div><p class="etq">Tarjeta · reverso</p></div>
+      </div>
+      <p class="chico gris" style="margin-top:10px">Tarjeta 9 × 5 cm. Hoja membretada carta: logo arriba a la izquierda, contacto en el pie, margen de 2.5 cm.</p>
+    </div>
+  </div>
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">12 / Papelería</span></div>
+</section>
+
+<section class="hoja" id="mockups">
+  <div class="cab"><span class="num">13</span><h2>Aplicaciones</h2></div>
+  {{MOCKUPS}}
+  <div class="cajetin"><span><b>AQIC</b> · Manual de identidad</span><span class="num">13 / Aplicaciones</span></div>
+</section>
+
+<section class="hoja portada" style="min-height:520px">
+  <div style="max-width:420px"><svg class="logo" viewBox="{{VB_I}}">{{LOGO_I}}</svg></div>
+  <div>
+    <p class="osw" style="font-size:28px;text-transform:uppercase;font-weight:600">Ingeniería que construye resultados</p>
+    <p>WhatsApp 614 295 9390 · gerencia@aqic.mx · aqic.mx · Chihuahua, Chih.</p>
+    <p class="chico gris">Archivos del logo (SVG y PNG): repositorio Srabex/aqic, carpeta diseno/marca. Manual v1 preparado por Asesor Sebas, noviembre 2026.</p>
+  </div>
+  <div class="franja"></div>
+</section>
+</body>
+</html>

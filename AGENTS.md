@@ -42,6 +42,8 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
+- 28 nov 2026 (8): **Manual de identidad v1** publicado: https://claude.ai/artifact/9wBUTTWXhHurFrTf4VZ4u6 (slug 4859ba31-0bf4-41b2-a02b-247842e50659). Fuente `diseno/manual/plantilla.html`, se arma con `python3 herramientas/manual.py` (mete el logo vector y, si existe, `diseno/manual/mockups.webp` en la hoja 13). 13 hojas: esencia, voz, mensajes y ganchos (Husqvarna, CMIC por confirmar), logo y anatomía, versiones, usos incorrectos, color con proporción 60/25/10/5, tipografía, materiales y foto, co-marca Husqvarna (AQ manda, Husqvarna ≤70%, azul/naranja solo en contenido de equipo), digital, cotización y papelería, aplicaciones (pendiente imagen de Gemini).
+
 - 28 nov 2026 (7): **Logo en vector** (no existía): `diseno/marca/` con ícono y horizontal en color, negro y blanco (SVG + PNG). Reconstruido con geometría limpia sobre el ícono original (aro, A, triángulo rojo; mismo "aire" entre piezas) y el texto en Barlow SemiBold convertido a trazo, medido contra el logo de Luisa. Regenerar: `python3 herramientas/logo.py` (necesita Barlow en `~/.fonts`).
 
 - 28 nov 2026 (6): sitio, OG e íconos con los colores oficiales (rojo `#F21103`, negro `#1F2225`, gris `#706C65`).
