@@ -1,8 +1,8 @@
 /* AQ Ingeniería y Consultoría
    Marca AQ: blanco, negro y rojo del logo; títulos en Oswald (mayúsculas, condensada), texto en Barlow.
    La sección Husqvarna va en el azul marino de Husqvarna para distinguirla de AQ.
-   Colores: negro #111214, rojo AQ #e3120b, gris #f3f3f3, azul Husqvarna #273a60. */
-:root{--grafito:#111214;--grafito2:#1b1c1f;--concreto:#f3f3f3;--papel:#fff;--tinta:#141517;--gris:#575c62;--linea:#dcdcdc;--naranja:#e3120b;--naranja2:#b80e08;--husq:#273a60;--husq2:#1d2c4a;--husqnar:#e8641e;--husqnar2:#c9500f;--wa:#1fa855}
+   Colores: negro #111214, rojo AQ #ed1c0e, gris #f3f3f3, azul Husqvarna #273a60. */
+:root{--grafito:#111214;--grafito2:#1b1c1f;--concreto:#f3f3f3;--papel:#fff;--tinta:#141517;--gris:#575c62;--linea:#dcdcdc;--naranja:#ed1c0e;--naranja2:#c4150a;--husq:#273a60;--husq2:#1d2c4a;--husqnar:#e8641e;--husqnar2:#c9500f;--wa:#1fa855}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--concreto);color:var(--tinta);font:17px/1.55 Barlow,Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}

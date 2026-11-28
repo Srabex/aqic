@@ -14,13 +14,13 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
   - **TEMPORAL:** las fotos de `/img/...` que todavía no están en `public/img/` se toman del WordPress viejo (`ORIGEN_FOTOS`, mapa `FOTOS_TEMPORALES`). Solo funciona fuera de aqic.mx.
 - WhatsApp 614 295 9390. Todos los botones llevan `data-wa` + `data-msg`; `public/app.js` arma "Hola Álvaro, vengo de aqic.mx. <msg>" (con `?utm_source=` en la liga: "vi tu anuncio y vengo de aqic.mx."). Formulario de contacto → WhatsApp (sin backend).
 - Píxel de Meta listo pero apagado: `META_PIXEL_ID` en `public/app.js` (dispara `Lead` al tocar WhatsApp).
-- `og.jpg` e íconos: `python3 herramientas/generar.py` (fuente `diseno/og.html` y `public/favicon.svg`).
+- `og.jpg`: `python3 herramientas/generar.py` (fuente `diseno/og.html`). Íconos (favicon, apple-touch, 192, 512) con el **ícono real de AQ**: `python3 herramientas/icono.py` (fuente `diseno/aq-icono.rle`, sacado de `AQ-Icons.png` del WordPress a 256 px; si llega el logo en vector, rehacerlos desde ahí).
 
 ## ANTES del cambio de dominio (obligatorio)
 
 1. **Bajar todas las fotos de `FOTOS_TEMPORALES` a `public/img/`** (mismos nombres; después convertir a WebP sin EXIF y cambiar rutas). Después del cambio el WordPress ya no responde en aqic.mx y las fotos se romperían. Opciones: carpeta de Descargas conectada en la app de Claude + navegador integrado, o extraer del respaldo `.wpress` en la Mac de Sebas.
 2. **Logo de la firma de correo** de gerencia@: la firma apunta a `https://aqic.mx/wp-content/uploads/2026/09/Diseno-AQ-Horizontal_2.png`. Ese archivo debe quedar en `public/wp-content/uploads/2026/09/Diseno-AQ-Horizontal_2.png` (o cambiar la firma).
-3. Regenerar `og.jpg` con foto real de obra/equipo y el logo real; favicon con el ícono real de AQ (`AQ-Icons.png`).
+3. Regenerar `og.jpg` con foto real de obra/equipo y el logo real.
 4. Cambio de DNS: la zona aqic.mx ya está en el Cloudflare de Sebas. Borrar los A/AAAA de `@` y el CNAME `www` (van al WordPress de Hostinger) y agregar Custom domain `aqic.mx` y `www.aqic.mx` en el Worker. **NO tocar MX, SPF, DKIM (`hostingermail-*._domainkey`), autoconfig ni autodiscover**: el correo gerencia@ sigue en Hostinger.
 5. Depurador de Facebook → Volver a extraer.
 
@@ -33,8 +33,10 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
+- 28 nov 2026 (4): favicon e íconos con el ícono real de AQ (pedido de Sebas). **Rojo real del logo: `#ED1C0E`** (medido en AQ-Icons.png); el sitio y la OG ya lo usan.
+
 - 28 nov 2026 (3): Discos y coronas activos del portal de distribuidores (revisado en el Chrome de Sebas) agregados al buscador como líneas (VARI-CUT, ELITE-CUT, TACTI-CUT, F-series de piso, JW, Banner Line, VARI-DRILL). Sin precios.
-- 28 nov 2026 (2): Sebas y Álvaro pidieron que se vea de **AQIC** y no de Husqvarna. Marca AQ en todo el sitio: blanco, negro `#111214` y rojo AQ `#e3120b`, títulos Oswald en mayúsculas, texto Barlow, encabezado blanco con logo a color, hero "Ingeniería que construye resultados". La sección de equipos va en azul Husqvarna `#273a60` con detalles naranjas `#e8641e` (solo ahí, que no domine). Buscador alineado al menú del portal Husqvarna (Herramientas diamantadas primero, Preparación de superficies, Demolición remota).
+- 28 nov 2026 (2): Sebas y Álvaro pidieron que se vea de **AQIC** y no de Husqvarna. Marca AQ en todo el sitio: blanco, negro `#111214` y rojo AQ (hoy `#ed1c0e`), títulos Oswald en mayúsculas, texto Barlow, encabezado blanco con logo a color, hero "Ingeniería que construye resultados". La sección de equipos va en azul Husqvarna `#273a60` con detalles naranjas `#e8641e` (solo ahí, que no domine). Buscador alineado al menú del portal Husqvarna (Herramientas diamantadas primero, Preparación de superficies, Demolición remota).
 
 - 28 nov 2026: Álvaro confirmó que Demek es cliente. Idea de Sebas: destacados con foto arriba + buscador de toda la línea sin salir del sitio. Hecho: `public/catalogo.js` (100 modelos de máquinas de husqvarnaconstruction.com/mx + discos de diamante; editar ahí) y buscador en `#linea` (texto + filtros por categoría, 12 resultados y "Ver más", botón Cotizar → WhatsApp con modelo; si no encuentra, "Preguntar por WhatsApp" con lo que escribió). Lógica en `public/app.js`. El catálogo que pasó Sebas (portal.husqvarnagroup.com/mx/products) es el portal de distribuidores y no se puede leer desde la sesión.
 
