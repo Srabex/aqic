@@ -38,7 +38,7 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - Colores: negro carbón `#1F2225`, rojo `#F21103`, gris cálido `#706C65`, gris claro `#C0C1BB`, arena `#B2A18B`, gris medio `#9C9C9A` (+ negro y blanco).
 - Tipografías: **Oswald** (títulos) y **Barlow** (texto).
 - Materiales de referencia: concreto, piedra, grava, block, acero, madera, cielo, chaleco naranja.
-- Flyer junio 2026: "Nueva alianza · Somos distribuidores autorizados Husqvarna · Precios especiales para la CMIC" (por confirmar si sigue vigente antes de ponerlo en el sitio).
+- Flyer junio 2026: "Nueva alianza · Somos distribuidores autorizados Husqvarna · Precios especiales para la CMIC". **28 nov 2026, Álvaro: NO poner precios especiales CMIC** (nadie respondió); **sí poner que son afiliados a la CMIC desde 2023** (hecho en hero, Nosotros, datos estructurados y manual). Álvaro dice que tiene el logo en vector (PNG, SVG y otro) y se los mandó a Sebas: comparar con `diseno/marca/` y usar el oficial si coincide.
 
 ## Estado
 

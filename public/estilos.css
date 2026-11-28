@@ -141,3 +141,6 @@ h3{font-size:22px;font-weight:600}
 .lista .vacio a{margin-top:10px}
 .btn-linea-osc{margin-top:14px;border-color:var(--grafito);color:var(--grafito);background:transparent}
 .nota{font-size:13px;color:var(--gris);margin:14px 0 0}
+
+.cmic{margin:18px 0 0;font-size:15px;color:var(--gris);padding-left:12px;border-left:3px solid var(--naranja)}
+.cmic b{color:var(--tinta)}
