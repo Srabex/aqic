@@ -115,3 +115,9 @@ h3{font-size:20px;font-weight:700}
   .acciones .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.linea{margin-top:36px;padding:24px;background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--naranja);border-radius:4px}
+.linea p{color:var(--gris);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #c4c2bc;border-radius:999px;background:#f6f6f4;text-decoration:none;font-weight:600;font-size:15px}
+.chips a:hover{border-color:var(--naranja);color:var(--naranja2)}

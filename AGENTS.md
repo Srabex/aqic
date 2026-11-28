@@ -27,11 +27,12 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 ## Por confirmar con Álvaro
 
 - Cifras del hero: +10 años, +52 proyectos, 35 clientes (las puso Ricardo en el WordPress).
-- Demek como cliente (logo nuevo en Medios).
 - Qué equipo es la foto `zk-84-1797` (en el sitio viejo decía "Allanadora doble"); se muestra como "Allanadora doble".
 - Lista de modelos Husqvarna que maneja; más fotos de obras.
 - Las descripciones de los equipos son genéricas por tipo: que Álvaro las revise.
 
 ## Estado
+
+- 28 nov 2026: Álvaro confirmó que Demek es cliente. Se agregó "Toda la línea Husqvarna Construction" (16 categorías como botones de WhatsApp, tomadas de husqvarnaconstruction.com/mx). El catálogo que pasó Sebas (portal.husqvarnagroup.com/mx/products) es el portal de distribuidores y no se puede leer desde la sesión.
 
 - 27 nov 2026: v1 en `main` (sin Worker creado aún). Contenido tomado del WordPress actual (hecho por Ricardo Ricaud).
