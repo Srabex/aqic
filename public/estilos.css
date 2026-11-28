@@ -1,0 +1,117 @@
+/* AQ Ingeniería y Consultoría
+   Idea: hoja de obra. Grafito y concreto con naranja de seguridad, letra industrial (Archivo).
+   Colores: grafito #16191d, concreto #ecebe7, naranja #e8641e. */
+:root{--grafito:#16191d;--grafito2:#22262b;--concreto:#ecebe7;--papel:#fff;--tinta:#1b1e22;--gris:#5c636b;--linea:#d6d4cf;--naranja:#e8641e;--naranja2:#c9500f;--wa:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--concreto);color:var(--tinta);font:16px/1.55 Archivo,Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn-wa{background:var(--naranja);color:#fff}
+.btn-wa:hover{background:var(--naranja2)}
+.btn-linea{border-color:currentColor;color:#fff}
+.btn-linea:hover{background:rgba(255,255,255,.08)}
+.btn-chico{min-height:40px;padding:8px 16px;font-size:15px}
+.btn-bloque{width:100%}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+
+.barra{position:sticky;top:0;z-index:20;background:var(--grafito);color:#fff;border-bottom:3px solid var(--naranja)}
+.barra-in{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:24px}
+.marca img{width:176px;height:auto}
+.menu{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.menu a{text-decoration:none;opacity:.88}
+.menu a:hover{opacity:1;color:var(--naranja)}
+
+.hero{background:var(--grafito);color:#fff;padding:clamp(32px,5vw,72px) max(4vw,16px) 0}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sello{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--tinta);padding:8px 14px;border-radius:3px;font-weight:700;font-size:14px;margin:0 0 20px}
+.sello img{width:112px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#d3d6da;max-width:36em;margin:0 0 26px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.hero-foto{margin:0;position:relative}
+.hero-foto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.hero-foto figcaption{position:absolute;left:12px;bottom:12px;background:rgba(22,25,29,.82);padding:4px 10px;font-size:13px;border-radius:3px}
+.cifras{max-width:1240px;margin:clamp(32px,4vw,56px) auto 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3a3f45}
+.cifras li{padding:20px 16px;color:#c3c7cc;font-size:14px;border-left:1px solid #3a3f45}
+.cifras li:first-child{border-left:0;padding-left:0}
+.cifras b{display:block;font-size:34px;color:#fff;line-height:1.1}
+
+.seccion{padding:clamp(48px,6vw,88px) max(4vw,16px)}
+.seccion>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.cab{margin-bottom:32px}
+.cab p{color:var(--gris);font-size:18px;max-width:44em;margin:0}
+.oscura{background:var(--grafito2);color:#fff}
+.oscura .cab p,.oscura p{color:#c9cdd2}
+
+.equipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.equipo{background:var(--papel);border:1px solid var(--linea);border-radius:4px;padding:16px;display:flex;flex-direction:column}
+.equipo img{aspect-ratio:3/2;object-fit:contain;background:#f6f6f4;border-radius:3px;margin-bottom:14px}
+.equipo .tipo{margin:0 0 4px;color:var(--naranja2);font-weight:700;font-size:13px}
+.equipo h3{margin-bottom:6px}
+.equipo p{margin:0 0 16px;color:var(--gris)}
+.equipo .btn{margin-top:auto}
+.equipo.otro{background:var(--grafito);color:#fff;border-color:var(--grafito);justify-content:center}
+.equipo.otro p{color:#c9cdd2}
+
+.servicios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#3a3f45;border:2px solid #3a3f45}
+.servicios article{background:var(--grafito2);padding:24px;display:flex;flex-direction:column}
+.servicios p{margin:0 0 18px}
+.servicios a{margin-top:auto;color:var(--naranja);font-weight:700;text-decoration:none}
+
+.obras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.obras figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:4px;overflow:hidden}
+.obras img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.obras figcaption{padding:14px 16px;color:var(--gris)}
+.obras figcaption b{display:block;color:var(--tinta);font-size:18px}
+
+.clientes{background:var(--papel);padding-top:40px;padding-bottom:40px}
+.chico{font-size:15px;font-weight:700;color:var(--gris);text-align:center;margin-bottom:18px}
+.logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;align-items:center}
+.logos img{aspect-ratio:937/612;object-fit:contain;filter:grayscale(1);opacity:.85}
+
+.nosotros{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;max-width:960px}
+.nosotros .icono{width:200px;border-radius:50%;background:var(--grafito)}
+.nosotros p{font-size:18px;max-width:40em}
+
+.contacto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.datos{list-style:none;padding:0;margin:20px 0 0}
+.datos li{padding:8px 0;border-bottom:1px solid #3a3f45}
+.datos a{color:var(--naranja)}
+.form{background:var(--papel);color:var(--tinta);padding:24px;border-radius:4px;display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select,.form textarea{font:16px Archivo,Inter,system-ui,sans-serif;padding:12px;border:1px solid #c4c2bc;border-radius:3px;background:#fff;color:var(--tinta);width:100%}
+.error{color:#b3261e;margin:0;font-size:14px}
+
+.pie{background:var(--grafito);color:#c3c7cc;padding:40px max(4vw,16px) 90px}
+.pie-in{max-width:1240px;margin:0 auto}
+.pie img{width:176px;margin-bottom:14px}
+.pie a{color:#fff}
+.mini{font-size:13px;opacity:.7}
+
+.flotante{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+@media(max-width:900px){
+  .menu{display:none}
+  .barra-in .btn{margin-left:auto}
+  .hero-in,.contacto{grid-template-columns:minmax(0,1fr)}
+  .servicios{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cifras li:nth-child(3){border-left:0;padding-left:0}
+}
+@media(max-width:600px){
+  .marca img{width:140px}
+  .servicios,.obras{grid-template-columns:minmax(0,1fr)}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nosotros{grid-template-columns:minmax(0,1fr)}
+  .nosotros .icono{width:120px}
+  .acciones .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

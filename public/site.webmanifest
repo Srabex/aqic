@@ -1,0 +1,12 @@
+{
+  "name": "AQ Ingeniería y Consultoría",
+  "short_name": "AQIC",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16191d",
+  "theme_color": "#16191d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

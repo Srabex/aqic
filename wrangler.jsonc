@@ -1,0 +1,21 @@
+{
+  "name": "aqic",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "DOMINIO": "aqic.mx",
+    "ORIGEN_FOTOS": "https://aqic.mx/wp-content/uploads"
+  },
+  "observability": { "enabled": true },
+  "previews": {
+    "vars": {
+      "DOMINIO": "aqic.mx",
+      "ORIGEN_FOTOS": "https://aqic.mx/wp-content/uploads"
+    }
+  }
+}
