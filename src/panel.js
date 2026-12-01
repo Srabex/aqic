@@ -141,7 +141,7 @@ async function pedirCodigo(req, env, url) {
     method: "POST",
     headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
     body: JSON.stringify({
-      from: env.REMITENTE || "AQIC <aqic@asesorsebas.com>",
+      from: env.REMITENTE || "AQIC <panel@aqic.mx>",
       to: [correo],
       subject: `Tu código para el panel de AQIC: ${codigo}`,
       html: `<div style="font-family:Arial,sans-serif;font-size:16px;color:#1f2225">
