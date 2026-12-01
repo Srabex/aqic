@@ -41,7 +41,7 @@
     <div><span>Tipo</span><strong>${equipo ? "Equipo y refacciones Husqvarna" : "Trabajos de obra"}</strong></div>
   </div>
   <p class="h-intro">De acuerdo a la solicitud, me es grato cotizar a usted lo siguiente:</p>
-  <table class="h-tabla ${equipo ? "t-equipo" : "t-trabajos"}"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table>
+  <div class="h-tabla-envoltura"><table class="h-tabla ${equipo ? "t-equipo" : "t-trabajos"}"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
   <div class="h-pie">
     <div class="h-notas">${notas.length ? `<h4>Notas</h4><ul>${notas.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>
     <table class="h-totales">
