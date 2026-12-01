@@ -11,18 +11,18 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - `src/worker.js`:
   - `www.aqic.mx` → 301 a `aqic.mx`.
   - Fuera del dominio final (`*.workers.dev`, vistas previas) cambia `https://aqic.mx` por el host actual en el HTML (vista previa de WhatsApp funciona antes del cambio de dominio).
-  - **TEMPORAL:** las fotos de `/img/...` que todavía no están en `public/img/` se toman del WordPress viejo (`ORIGEN_FOTOS`, mapa `FOTOS_TEMPORALES`). Solo funciona fuera de aqic.mx.
+  - Rutas sin archivo (ligas viejas del WordPress) → 301 al inicio.
 - WhatsApp 614 295 9390. Todos los botones llevan `data-wa` + `data-msg`; `public/app.js` arma "Hola Álvaro, vengo de aqic.mx. <msg>" (con `?utm_source=` en la liga: "vi tu anuncio y vengo de aqic.mx."). Formulario de contacto → WhatsApp (sin backend).
 - Píxel de Meta listo pero apagado: `META_PIXEL_ID` en `public/app.js` (dispara `Lead` al tocar WhatsApp).
 - `og.jpg`: `python3 herramientas/generar.py` (fuente `diseno/og.html`). Íconos (favicon, apple-touch, 192, 512) con el **ícono real de AQ**: `python3 herramientas/icono.py` (fuente `diseno/aq-icono.rle`, sacado de `AQ-Icons.png` del WordPress a 256 px; si llega el logo en vector, rehacerlos desde ahí).
 
-## ANTES del cambio de dominio (obligatorio)
+## Dominio (cambiado el 30 nov 2026)
 
-1. **Bajar todas las fotos de `FOTOS_TEMPORALES` a `public/img/`** (mismos nombres; después convertir a WebP sin EXIF y cambiar rutas). Después del cambio el WordPress ya no responde en aqic.mx y las fotos se romperían. Opciones: carpeta de Descargas conectada en la app de Claude + navegador integrado, o extraer del respaldo `.wpress` en la Mac de Sebas.
-2. **Logo de la firma de correo** de gerencia@: la firma apunta a `https://aqic.mx/wp-content/uploads/2026/09/Diseno-AQ-Horizontal_2.png`. Ese archivo debe quedar en `public/wp-content/uploads/2026/09/Diseno-AQ-Horizontal_2.png` (o cambiar la firma).
-3. Regenerar `og.jpg` con foto real de obra/equipo y el logo real.
-4. Cambio de DNS: la zona aqic.mx ya está en el Cloudflare de Sebas. Borrar los A/AAAA de `@` y el CNAME `www` (van al WordPress de Hostinger) y agregar Custom domain `aqic.mx` y `www.aqic.mx` en el Worker. **NO tocar MX, SPF, DKIM (`hostingermail-*._domainkey`), autoconfig ni autodiscover**: el correo gerencia@ sigue en Hostinger.
-5. Depurador de Facebook → Volver a extraer.
+- aqic.mx y www.aqic.mx son Custom domains del Worker `aqic` (zona en el Cloudflare de Sebas). Se borraron los 2 A, 2 AAAA y el CNAME www que iban al WordPress de Hostinger.
+- **El correo sigue en Hostinger: NO tocar MX, SPF, DKIM (`hostingermail-*._domainkey`), `_dmarc`, autoconfig ni autodiscover.**
+- Fotos en `public/img/` (WebP, sacadas del WordPress el 30 nov 2026). El logo de la firma de gerencia@ vive en `public/wp-content/uploads/2026/09/Diseno-AQ-Horizontal_2.png` (no moverlo: la firma apunta ahí).
+- `og.jpg?v=2` con foto real (muro de contención) y logo vector: `python3 herramientas/generar.py` (fuente `diseno/og.html`).
+- Servidor local para probar: `node herramientas/dev.mjs` (rama `panel`).
 
 ## Por confirmar con Álvaro
 
@@ -41,6 +41,8 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - Flyer junio 2026: "Nueva alianza · Somos distribuidores autorizados Husqvarna · Precios especiales para la CMIC". **28 nov 2026, Álvaro: NO poner precios especiales CMIC** (nadie respondió); **sí poner que son afiliados a la CMIC desde 2023** (hecho en hero, Nosotros, datos estructurados y manual). Álvaro dice que tiene el logo en vector (PNG, SVG y otro) y se los mandó a Sebas: comparar con `diseno/marca/` y usar el oficial si coincide.
 
 ## Estado
+
+- 30 nov 2026: **aqic.mx apunta al sitio nuevo** (Álvaro dio luz verde: "todo nuevo"). Fotos al repo, OG v2, www → raíz, ligas viejas → inicio. Rama `panel` con cotizador + mini CRM (ver su AGENTS.md), falta D1 y Resend para publicarlo.
 
 - 28 nov 2026 (9): Álvaro pidió **"MAC"** (Maestro de Administración de la Construcción) en lugar de "Ing.": sitio (Nosotros y datos de Google), manual (esencia, tarjeta y regla de cómo nombrarlo) y firma de correo.
 
