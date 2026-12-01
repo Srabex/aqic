@@ -8,14 +8,12 @@
     "run_worker_first": true
   },
   "vars": {
-    "DOMINIO": "aqic.mx",
-    "ORIGEN_FOTOS": "https://aqic.mx/wp-content/uploads"
+    "DOMINIO": "aqic.mx"
   },
   "observability": { "enabled": true },
   "previews": {
     "vars": {
-      "DOMINIO": "aqic.mx",
-      "ORIGEN_FOTOS": "https://aqic.mx/wp-content/uploads"
+      "DOMINIO": "aqic.mx"
     }
   }
 }
