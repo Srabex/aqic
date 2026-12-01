@@ -151,7 +151,11 @@ async function pedirCodigo(req, env, url) {
       text: `Tu código para el panel de AQIC es ${codigo}. Vence en 10 minutos.`,
     }),
   });
-  if (!r.ok) return json({ error: "No se pudo mandar el correo (" + r.status + "). Intenta de nuevo." }, 502);
+  if (!r.ok) {
+    const det = await r.json().catch(() => ({}));
+    console.error("Resend", r.status, det);
+    return json({ error: "No se pudo mandar el correo (" + r.status + (det.message ? ": " + det.message : "") + ")." }, 502);
+  }
   return json({ ok: true });
 }
 
