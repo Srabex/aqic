@@ -40,9 +40,17 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - Materiales de referencia: concreto, piedra, grava, block, acero, madera, cielo, chaleco naranja.
 - Flyer junio 2026: "Nueva alianza · Somos distribuidores autorizados Husqvarna · Precios especiales para la CMIC". **28 nov 2026, Álvaro: NO poner precios especiales CMIC** (nadie respondió); **sí poner que son afiliados a la CMIC desde 2023** (hecho en hero, Nosotros, datos estructurados y manual). Álvaro dice que tiene el logo en vector (PNG, SVG y otro) y se los mandó a Sebas: comparar con `diseno/marca/` y usar el oficial si coincide.
 
+## Panel (cotizador + mini CRM)
+
+- `/panel` (assets en `public/panel/`), API en `src/panel.js` (`/api/...`), liga pública de cada cotización en `/c/<token>`. Datos iniciales en `src/semilla.js` (se cargan solos la primera vez; tablas con `CREATE TABLE IF NOT EXISTS`).
+- D1 `aqic` (binding `DB`, id en `wrangler.jsonc`, también dentro de `previews`). Acceso con código de 6 dígitos por correo vía Resend: Secret `RESEND_API_KEY`, remitente `REMITENTE`, admins en `ADMIN_EMAILS` (vars de `wrangler.jsonc`).
+- Importes: equipo = cantidad × (P.U. − descuento por pieza); trabajos = cantidad × P.U.; el subtotal suma sin redondear cada renglón (como su Excel). La misma fórmula está en `src/panel.js` (`calcular`) y `public/panel/panel.js`: cambiar las dos.
+- Costo por renglón es interno: nunca sale en la hoja ni en `/c/<token>`.
+- Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/panel/ (el código sale en pantalla).
+
 ## Estado
 
-- 30 nov 2026: **aqic.mx apunta al sitio nuevo** (Álvaro dio luz verde: "todo nuevo"). Fotos al repo, OG v2, www → raíz, ligas viejas → inicio. Rama `panel` con cotizador + mini CRM (ver su AGENTS.md), falta D1 y Resend para publicarlo.
+- 30 nov 2026: **aqic.mx apunta al sitio nuevo** (Álvaro dio luz verde: "todo nuevo"). Fotos al repo, OG v2, www → raíz, ligas viejas → inicio. Panel cotizador + mini CRM publicado en aqic.mx/panel (D1 `aqic`).
 
 - 28 nov 2026 (9): Álvaro pidió **"MAC"** (Maestro de Administración de la Construcción) en lugar de "Ing.": sitio (Nosotros y datos de Google), manual (esencia, tarjeta y regla de cómo nombrarlo) y firma de correo.
 
