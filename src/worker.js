@@ -3,8 +3,11 @@
 // - Fuera del dominio final (workers.dev / vistas previas) cambia las URLs absolutas
 //   https://aqic.mx por el host actual, para que la vista previa de WhatsApp funcione.
 // - TEMPORAL: si una foto de /img/ todavía no está en el repo, la toma del WordPress
-//   viejo (ORIGEN_FOTOS). Antes del cambio de dominio TODAS deben estar en public/img
+//   viejo (ORIGEN_FOTOS).
+// - Panel (/panel, /api/..., /c/<token>): cotizador + mini CRM, ver src/panel.js. Antes del cambio de dominio TODAS deben estar en public/img
 //   (después del cambio el WordPress ya no responde en aqic.mx). Ver AGENTS.md.
+
+import { esRutaPanel, manejarPanel } from "./panel.js";
 
 export const FOTOS_TEMPORALES = {
   "/img/logo-aq.png": "/2026/09/Diseno-AQ-Horizontal_2.png",
@@ -43,7 +46,24 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (esRutaPanel(url.pathname)) {
+      try {
+        return await manejarPanel(request, env, url);
+      } catch (e) {
+        console.error(e);
+        return new Response(JSON.stringify({ error: "Error del servidor: " + (e && e.message) }), {
+          status: 500, headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+    }
+
     let resp = await env.ASSETS.fetch(request);
+    if (url.pathname.startsWith("/panel")) {
+      resp = new Response(resp.body, resp);
+      resp.headers.set("x-robots-tag", "noindex");
+      resp.headers.set("cache-control", "no-cache");
+      return resp;
+    }
 
     if (resp.status === 404 && !enDominio && FOTOS_TEMPORALES[url.pathname] && env.ORIGEN_FOTOS) {
       const r = await fetch(env.ORIGEN_FOTOS + FOTOS_TEMPORALES[url.pathname], { cf: { cacheTtl: 86400 } });
