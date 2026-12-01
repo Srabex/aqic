@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /panel
+Disallow: /api/
+Disallow: /c/
 
 Sitemap: https://aqic.mx/sitemap.xml

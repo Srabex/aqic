@@ -3,6 +3,9 @@
 // - Fuera del dominio final (workers.dev / vistas previas) cambia las URLs absolutas
 //   https://aqic.mx por el host actual, para que la vista previa de WhatsApp funcione.
 // - Rutas viejas del WordPress sin archivo → 301 al inicio.
+// - Panel (/panel, /api/..., /c/<token>): cotizador + mini CRM, ver src/panel.js.
+
+import { esRutaPanel, manejarPanel } from "./panel.js";
 
 export default {
   async fetch(request, env) {
@@ -15,7 +18,25 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    if (esRutaPanel(url.pathname)) {
+      try {
+        return await manejarPanel(request, env, url);
+      } catch (e) {
+        console.error(e);
+        return new Response(JSON.stringify({ error: "Error del servidor: " + (e && e.message) }), {
+          status: 500, headers: { "content-type": "application/json; charset=utf-8" },
+        });
+      }
+    }
+
     let resp = await env.ASSETS.fetch(request);
+
+    if (url.pathname.startsWith("/panel")) {
+      resp = new Response(resp.body, resp);
+      resp.headers.set("x-robots-tag", "noindex");
+      resp.headers.set("cache-control", "no-cache");
+      return resp;
+    }
 
     // Ligas viejas del WordPress (/servicios/, /contacto/, ?p=…): mandar al inicio, no a un 404.
     if (resp.status === 404 && request.method === "GET" && !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) {
