@@ -60,10 +60,11 @@ export function calcular(tipo, renglones, ivaTasa) {
   const limpios = (Array.isArray(renglones) ? renglones : []).slice(0, 200).map((r) => {
     const cantidad = num(r.cantidad), precio = num(r.precio);
     const descuento = tipo === "equipo" ? num(r.descuento) : 0;
-    const importe = r2(cantidad * (precio - descuento));
+    const exacto = cantidad * (precio - descuento);
+    const importe = r2(exacto);
     const c = r.costo === "" || r.costo == null ? null : num(r.costo);
     if (c == null) conCosto = false; else costo += cantidad * c;
-    subtotal += importe;
+    subtotal += exacto; // como en Excel: se suma sin redondear cada renglón
     return {
       codigo: txt(r.codigo, 40), descripcion: txt(r.descripcion, 400), unidad: txt(r.unidad, 20) || (tipo === "equipo" ? "PZA" : "m2"),
       cantidad, precio, descuento, costo: c, importe,

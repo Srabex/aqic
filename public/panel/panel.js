@@ -62,9 +62,10 @@
     const rs = q.renglones.map((r) => {
       const cantidad = num(r.cantidad), precio = num(r.precio);
       const descuento = q.tipo === "equipo" ? descuentoDe(r.dtxt, precio) : 0;
-      const importe = r2(cantidad * (precio - descuento));
+      const exacto = cantidad * (precio - descuento);
+      const importe = r2(exacto);
       if (r.costo === "" || r.costo == null) conCosto = false; else costo += cantidad * num(r.costo);
-      subtotal += importe;
+      subtotal += exacto;
       return { ...r, cantidad, precio, descuento, importe };
     });
     subtotal = r2(subtotal);
@@ -415,7 +416,7 @@
       const propios = D.productos.filter((p) => p.tipo === ed.tipo && coincide(`${p.codigo} ${p.descripcion}`)).slice(0, 8)
         .map((p) => ({ codigo: p.codigo || "", descripcion: p.descripcion, unidad: p.unidad, precio: p.precio ?? "", costo: p.costo ?? "", extra: p.precio ? dinero(p.precio) : "" }));
       const linea = ed.tipo === "equipo" ? (window.CATALOGO || []).filter((m) => coincide(`${m.m} ${m.c} ${m.t}`)).slice(0, 6)
-        .map((m) => ({ codigo: "", descripcion: `${m.c.replace(/s$/, "").toUpperCase()} HUSQVARNA ${m.m}${m.t ? " · " + m.t : ""}`, unidad: "PZA", precio: "", costo: "", extra: "Línea Husqvarna · sin precio" })) : [];
+        .map((m) => ({ codigo: "", descripcion: `Husqvarna ${m.m}${m.t ? " · " + m.t : ""}`, unidad: "PZA", precio: "", costo: "", extra: "Línea Husqvarna · sin precio" })) : [];
       const todos = [...propios, ...linea];
       ul.innerHTML = todos.length
         ? todos.map((p, i) => `<li><button type="button" data-s="${i}"><b>${esc(p.descripcion)}</b><span>${esc(p.codigo)} ${esc(p.extra)}</span></button></li>`).join("")
