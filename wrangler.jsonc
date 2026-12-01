@@ -9,7 +9,7 @@
   },
   "vars": {
     "DOMINIO": "aqic.mx",
-    "ADMIN_EMAILS": "gerencia@aqic.mx,mxaqic@gmail.com,hola@asesorsebas.com",
+    "ADMIN_EMAILS": "gerencia@aqic.mx,mxaqic@gmail.com,hola@asesorsebas.com,srab17.6@gmail.com",
     "REMITENTE": "AQIC <aqic@asesorsebas.com>"
   },
   "d1_databases": [{ "binding": "DB", "database_name": "aqic", "database_id": "ab7ebe7a-1f33-471b-8921-b5262d128fbb" }],
@@ -17,7 +17,7 @@
   "previews": {
     "vars": {
       "DOMINIO": "aqic.mx",
-      "ADMIN_EMAILS": "gerencia@aqic.mx,mxaqic@gmail.com,hola@asesorsebas.com",
+      "ADMIN_EMAILS": "gerencia@aqic.mx,mxaqic@gmail.com,hola@asesorsebas.com,srab17.6@gmail.com",
       "REMITENTE": "AQIC <aqic@asesorsebas.com>"
     },
     "d1_databases": [{ "binding": "DB", "database_name": "aqic", "database_id": "ab7ebe7a-1f33-471b-8921-b5262d128fbb" }]

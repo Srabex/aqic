@@ -43,7 +43,7 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 ## Panel (cotizador + mini CRM)
 
 - `/panel` (assets en `public/panel/`), API en `src/panel.js` (`/api/...`), liga pública de cada cotización en `/c/<token>`. Datos iniciales en `src/semilla.js` (se cargan solos la primera vez; tablas con `CREATE TABLE IF NOT EXISTS`).
-- D1 `aqic` (binding `DB`, id en `wrangler.jsonc`, también dentro de `previews`). Acceso con código de 6 dígitos por correo vía Resend: Secret `RESEND_API_KEY`, remitente `REMITENTE`, admins en `ADMIN_EMAILS` (vars de `wrangler.jsonc`).
+- D1 `aqic` (binding `DB`, id en `wrangler.jsonc`, también dentro de `previews`). Acceso con código de 6 dígitos por correo vía Resend: Secret `RESEND_API_KEY`, remitente `REMITENTE`, admins en `ADMIN_EMAILS` (vars de `wrangler.jsonc`; incluye srab17.6@gmail.com para que Sebas pruebe).
 - Importes: equipo = cantidad × (P.U. − descuento por pieza); trabajos = cantidad × P.U.; el subtotal suma sin redondear cada renglón (como su Excel). La misma fórmula está en `src/panel.js` (`calcular`) y `public/panel/panel.js`: cambiar las dos.
 - Costo por renglón es interno: nunca sale en la hoja ni en `/c/<token>`.
 - Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/panel/ (el código sale en pantalla).
