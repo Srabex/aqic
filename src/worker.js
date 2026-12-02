@@ -2,6 +2,7 @@
 // - Redirige www → raíz (301) cuando ya está en el dominio final.
 // - Fuera del dominio final (workers.dev / vistas previas) cambia las URLs absolutas
 //   https://aqic.mx por el host actual, para que la vista previa de WhatsApp funcione.
+// - /admin, /wp-admin, /login, /cotizador, /crm → 302 al panel.
 // - Rutas viejas del WordPress sin archivo → 301 al inicio.
 // - Panel (/panel, /api/..., /c/<token>): cotizador + mini CRM, ver src/panel.js.
 
@@ -27,6 +28,11 @@ export default {
           status: 500, headers: { "content-type": "application/json; charset=utf-8" },
         });
       }
+    }
+
+    // Atajos al panel (Álvaro venía de WordPress: /wp-admin).
+    if (/^\/(admin|wp-admin|wp-login\.php|login|cotizador|cotizaciones|crm)\/?$/i.test(url.pathname)) {
+      return Response.redirect(url.origin + "/panel/", 302);
     }
 
     let resp = await env.ASSETS.fetch(request);

@@ -11,6 +11,7 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - `src/worker.js`:
   - `www.aqic.mx` → 301 a `aqic.mx`.
   - Fuera del dominio final (`*.workers.dev`, vistas previas) cambia `https://aqic.mx` por el host actual en el HTML (vista previa de WhatsApp funciona antes del cambio de dominio).
+  - `/admin`, `/wp-admin`, `/wp-login.php`, `/login`, `/cotizador`, `/cotizaciones`, `/crm` → 302 a `/panel/`.
   - Rutas sin archivo (ligas viejas del WordPress) → 301 al inicio.
 - WhatsApp 614 295 9390. Todos los botones llevan `data-wa` + `data-msg`; `public/app.js` arma "Hola Álvaro, vengo de aqic.mx. <msg>" (con `?utm_source=` en la liga: "vi tu anuncio y vengo de aqic.mx."). Formulario de contacto → WhatsApp (sin backend).
 - Píxel de Meta listo pero apagado: `META_PIXEL_ID` en `public/app.js` (dispara `Lead` al tocar WhatsApp).
