@@ -121,7 +121,7 @@
   }
 
   // ---------- rutas ----------
-  window.addEventListener("hashchange", () => ruta());
+  window.addEventListener("hashchange", () => { if (D) ruta(); });
   window.addEventListener("beforeunload", (e) => { if (sucio) { e.preventDefault(); e.returnValue = ""; } });
   let hashPrevio = location.hash;
   function ruta() {
@@ -278,7 +278,10 @@
         </div>
 
         <div class="renglones ${eq ? "r-equipo" : "r-trabajos"}" id="renglones"></div>
-        <button type="button" class="btn btn-linea btn-chico" id="mas-renglon">+ Renglón en blanco</button>
+        <div class="barra-acciones">
+          <button type="button" class="btn btn-linea btn-chico" id="mas-renglon">+ Renglón en blanco</button>
+          <button type="button" class="btn btn-linea btn-chico" id="b-pegar">Pegar desde Excel</button>
+        </div>
 
         <div class="totales-editor" id="totales"></div>
 
@@ -321,6 +324,12 @@
     }));
     $("#mas-renglon").onclick = () => { ed.renglones.push(renglonVacio()); sucio = true; pintarRenglones(); $$("#renglones .renglon").pop().querySelector("[data-k=descripcion]").focus(); };
     buscadorProductos();
+    $("#b-pegar").onclick = () => modalPegar("");
+    // Si pegan varias celdas de Excel directo en un renglón, abre la ventana de pegar.
+    $("#renglones").addEventListener("paste", (e) => {
+      const t = (e.clipboardData || window.clipboardData).getData("text");
+      if (t && /\t/.test(t)) { e.preventDefault(); modalPegar(t); }
+    });
     f.addEventListener("submit", async (e) => { e.preventDefault(); await guardar(); });
     $("#b-ver").onclick = () => verHoja();
     $("#b-wa").onclick = () => enviarWhatsApp();
@@ -435,6 +444,55 @@
     };
     inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const b = $("[data-s]", ul); if (b) b.click(); } if (e.key === "Escape") cierra(); };
     document.addEventListener("click", (e) => { if (!e.target.closest(".buscador")) cierra(); }, { once: false });
+  }
+
+  // ---------- pegar desde Excel ----------
+  function modalPegar(texto) {
+    const P = window.AQPegar;
+    let lectura = null;
+    abrirModal(`
+      <div class="modal-cab"><b>Pegar desde Excel</b><button class="btn btn-linea btn-chico" data-cerrar>Cerrar</button></div>
+      <p class="ayuda">En Excel selecciona los renglones (con o sin encabezados), copia (Ctrl+C / ⌘C) y pégalos aquí. Revisa abajo qué es cada columna; si algo no cuadra, cámbialo en la lista de arriba de esa columna.</p>
+      <textarea id="pg-texto" rows="4" placeholder="Pega aquí (Ctrl+V / ⌘V)">${esc(texto)}</textarea>
+      <div id="pg-vista"></div>
+      <div class="barra-acciones"><button type="button" class="btn btn-rojo" id="pg-ok" disabled>Agregar renglones</button><span class="ayuda" id="pg-nota"></span></div>`, "grande");
+    const ta = $("#pg-texto"), vistaP = $("#pg-vista"), ok = $("#pg-ok"), nota = $("#pg-nota");
+    const pinta = () => {
+      if (!lectura || !lectura.filas.length) { vistaP.innerHTML = ""; ok.disabled = true; ok.textContent = "Agregar renglones"; nota.textContent = ""; return; }
+      const rs = P.renglones(lectura.filas, lectura.mapa, ed.tipo);
+      const campos = Object.entries(P.CAMPOS).filter(([k]) => ed.tipo === "equipo" || (k !== "codigo" && k !== "dtxt"));
+      const muestra = lectura.filas.slice(0, 12);
+      vistaP.innerHTML = `
+        <div class="pg-marco"><table class="pg-tabla">
+          ${lectura.encabezado ? `<tr class="pg-enc">${lectura.encabezado.map((h) => `<th>${esc(h)}</th>`).join("")}</tr>` : ""}
+          <tr>${lectura.mapa.map((m, i) => `<th><select data-col="${i}" class="${m === "ignorar" ? "pg-no" : ""}">${campos.map(([k, v]) => `<option value="${k}"${k === m ? " selected" : ""}>${v}</option>`).join("")}</select></th>`).join("")}</tr>
+          ${muestra.map((f) => `<tr>${f.map((c, i) => `<td class="${lectura.mapa[i] === "ignorar" ? "pg-no" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}
+        </table></div>
+        ${lectura.filas.length > muestra.length ? `<p class="ayuda">…y ${lectura.filas.length - muestra.length} renglones más.</p>` : ""}`;
+      $$("[data-col]", vistaP).forEach((s) => (s.onchange = () => {
+        const i = +s.dataset.col, v = s.value;
+        if (v !== "ignorar") lectura.mapa = lectura.mapa.map((m, j) => (j !== i && m === v && v !== "descripcion" ? "ignorar" : m));
+        lectura.mapa[i] = v; pinta();
+      }));
+      const sinPrecio = rs.filter((r) => r.precio === "").length;
+      ok.disabled = !rs.length;
+      ok.textContent = rs.length ? `Agregar ${rs.length} ${rs.length === 1 ? "renglón" : "renglones"}` : "Agregar renglones";
+      nota.textContent = !lectura.mapa.includes("descripcion") ? "Elige cuál columna es la Descripción."
+        : sinPrecio ? `${sinPrecio === rs.length ? "Ninguno trae" : sinPrecio + " no traen"} precio: los capturas después en el cotizador.` : "";
+    };
+    const lee = () => { lectura = ta.value.trim() ? P.leer(ta.value, ed.tipo) : null; pinta(); };
+    ta.oninput = lee;
+    ok.onclick = () => {
+      const rs = P.renglones(lectura.filas, lectura.mapa, ed.tipo);
+      if (!rs.length) return;
+      const quedan = ed.renglones.filter((r) => r.descripcion || r.precio);
+      ed.renglones = [...quedan, ...rs];
+      sucio = true; cerrarModal(); pintarRenglones();
+      aviso(`Listo: ${rs.length} ${rs.length === 1 ? "renglón" : "renglones"} agregado${rs.length === 1 ? "" : "s"}. Revisa y guarda.`);
+      const fila = $$("#renglones .renglon[data-i]")[quedan.length];
+      if (fila) { fila.scrollIntoView({ block: "center", behavior: "smooth" }); const p = $(rs[0].precio === "" ? "[data-k=precio]" : "[data-k=cantidad]", fila); if (p) p.focus({ preventScroll: true }); }
+    };
+    if (texto) lee(); else ta.focus();
   }
 
   function paraGuardar() {

@@ -46,9 +46,12 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 - D1 `aqic` (binding `DB`, id en `wrangler.jsonc`, también dentro de `previews`). Acceso con código de 6 dígitos por correo vía Resend: Secret `RESEND_API_KEY`, remitente `REMITENTE` (`panel@aqic.mx`; aqic.mx verificado en la cuenta de Resend "aqic", llave `gmail-aqic` que solo envía desde aqic.mx), admins en `ADMIN_EMAILS` (vars de `wrangler.jsonc`; incluye srab17.6@gmail.com para que Sebas pruebe).
 - Importes: equipo = cantidad × (P.U. − descuento por pieza); trabajos = cantidad × P.U.; el subtotal suma sin redondear cada renglón (como su Excel). La misma fórmula está en `src/panel.js` (`calcular`) y `public/panel/panel.js`: cambiar las dos.
 - Costo por renglón es interno: nunca sale en la hoja ni en `/c/<token>`.
-- Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/panel/ (el código sale en pantalla).
+- Probar en local: `node herramientas/dev.mjs` → http://localhost:8787/panel/ (el código sale en pantalla; en Node 22 agregar `--experimental-sqlite`).
+- **Pegar desde Excel** (2 dic 2026): botón en el editor y también al pegar celdas con tabulador directo en un renglón. Lógica en `public/panel/pegar.js` (`AQPegar.leer` adivina columnas por encabezado o por contenido: descripción = texto más largo, unidad, código de 6+ dígitos en equipo, numéricas a la derecha = cantidad, P.U., descuento; importe/total/partida = no usar; se brinca SUBTOTAL/TOTAL/IVA). La ventana deja corregir cada columna antes de agregar. Pensado para cotizaciones que llegan en el Excel del cliente (Demek): se pegan sin precio y se capturan en el panel. Corre en Node para pruebas (`require('./public/panel/pegar.js')`).
 
 ## Estado
+
+- 2 dic 2026: **Pegar desde Excel** en el cotizador (rama `pegar-excel`, probado en Chrome de escritorio y celular, unido a `main`). Candado: el router ignora cambios de dirección mientras no hay datos cargados.
 
 - 30 nov 2026: **aqic.mx apunta al sitio nuevo** (Álvaro dio luz verde: "todo nuevo"). Fotos al repo, OG v2, www → raíz, ligas viejas → inicio. Panel cotizador + mini CRM publicado en aqic.mx/panel (D1 `aqic`).
 
