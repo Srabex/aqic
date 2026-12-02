@@ -103,7 +103,7 @@ h1 .chip{font-size:13px}
 
 .renglones{display:flex;flex-direction:column;gap:8px}
 .renglon{display:grid;gap:8px;align-items:start;background:#fff;border-radius:var(--radio);padding:10px}
-.r-equipo .renglon{grid-template-columns:24px 100px minmax(240px,1fr) 62px 62px 104px 92px 96px 112px 76px}
+.r-equipo .renglon{grid-template-columns:24px 100px minmax(240px,1fr) 76px 62px 104px 92px 96px 112px 76px}
 .r-trabajos .renglon{grid-template-columns:26px minmax(220px,1fr) 80px 80px 120px 110px 130px 76px}
 .renglon.cab{background:none;padding:0 10px;font-size:12px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:.03em}
 .renglon label i{display:none}
