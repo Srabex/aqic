@@ -76,6 +76,10 @@ h3{font-size:22px;font-weight:600}
 .obras figure{margin:0;background:var(--papel);border:1px solid var(--linea);border-radius:4px;overflow:hidden}
 .obras img{aspect-ratio:3/2;object-fit:cover;width:100%}
 .obras figcaption{padding:14px 16px;color:var(--gris)}
+.obras .obra-ancha{grid-column:1/-1;position:relative}
+.obra-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--linea)}
+.obras .obra-fotos img{aspect-ratio:3/4;max-height:460px}
+.obra-etq{position:absolute;left:14px;top:14px;background:var(--naranja);color:#fff;font:600 14px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:3px}
 .obras figcaption b{display:block;color:var(--tinta);font:600 20px/1.2 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase}
 
 .clientes{background:var(--papel);padding-top:40px;padding-bottom:40px}

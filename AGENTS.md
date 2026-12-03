@@ -52,6 +52,8 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
+- 3 dic 2026: rama **`obra-locales`** (sin unir a `main`): tarjeta ancha "Locales comerciales · En proceso" arriba de Obras recientes, 3 fotos verticales 3:4 (`public/img/obras/locales-*.webp`), "Construcción: cimentación, estructura de acero y muros de block" (AQ hizo la construcción, dicho por Sebas). **Esperando OK de Álvaro para publicar**: `git merge --ff-only obra-locales` en `main`.
+
 - 2 dic 2026: **Pegar desde Excel** en el cotizador (rama `pegar-excel`, probado en Chrome de escritorio y celular, unido a `main`). Candado: el router ignora cambios de dirección mientras no hay datos cargados.
 
 - 30 nov 2026: **aqic.mx apunta al sitio nuevo** (Álvaro dio luz verde: "todo nuevo"). Fotos al repo, OG v2, www → raíz, ligas viejas → inicio. Panel cotizador + mini CRM publicado en aqic.mx/panel (D1 `aqic`).
