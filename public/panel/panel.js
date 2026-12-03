@@ -254,7 +254,7 @@
     const q = ed, eq = q.tipo === "equipo";
     vista.innerHTML = `
       <div class="cab-vista">
-        <h1>${q.id ? `Cotización No. ${q.folio}` : "Nueva cotización"} <span class="chip est-${q.estado}">${ESTADOS[q.estado]}</span></h1>
+        <h1>${q.id ? `Cotización No. ${q.folio}` : "Nueva cotización"} <span class="chip est-${q.estado}">${ESTADOS[q.estado]}</span>${q.id ? ` <button type="button" class="btn-texto" id="b-folio">Cambiar No.</button>` : ""}</h1>
         <a href="#cotizaciones" class="btn-texto">← Volver</a>
       </div>
       ${q.vista ? `<p class="nota-ok">El cliente abrió la liga el ${fCorta(q.vista)}.</p>` : ""}
@@ -325,6 +325,18 @@
     $("#mas-renglon").onclick = () => { ed.renglones.push(renglonVacio()); sucio = true; pintarRenglones(); $$("#renglones .renglon").pop().querySelector("[data-k=descripcion]").focus(); };
     buscadorProductos();
     $("#b-pegar").onclick = () => modalPegar("");
+    const bf = $("#b-folio");
+    if (bf) bf.onclick = async () => {
+      const v = prompt(`Nuevo número para la cotización No. ${ed.folio}:`, ed.folio);
+      if (v === null) return;
+      const n = parseInt(String(v).replace(/\D/g, ""), 10);
+      if (!n || n === ed.folio) return;
+      if (sucio && !(await guardar(true))) return;
+      try {
+        await api(`/api/cotizaciones/${ed.id}/folio`, { body: { folio: n } });
+        ed.folio = n; await recargar(); pintarEditor(); aviso(`Ahora es la cotización No. ${n}`);
+      } catch (e) { aviso(e.message, true); }
+    };
     // Si pegan varias celdas de Excel directo en un renglón, abre la ventana de pegar.
     $("#renglones").addEventListener("paste", (e) => {
       const t = (e.clipboardData || window.clipboardData).getData("text");

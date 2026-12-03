@@ -371,6 +371,15 @@ export async function manejarPanel(req, env, url) {
   }
   if (p === "/api/cotizaciones" && m === "POST") return guardarCotizacion(env, b);
   if ((mm = p.match(/^\/api\/cotizaciones\/(\d+)\/estado$/)) && m === "POST") return cambiarEstado(env, +mm[1], b);
+  if ((mm = p.match(/^\/api\/cotizaciones\/(\d+)\/folio$/)) && m === "POST") {
+    // Cambiar el número de una cotización (para empatar con el consecutivo de Álvaro). La liga /c/<token> no cambia.
+    const folio = Math.trunc(num(b.folio));
+    if (!(folio > 0 && folio < 1e7)) return json({ error: "Número no válido." }, 400);
+    const otra = await env.DB.prepare("SELECT id FROM cotizaciones WHERE folio=? AND id<>?").bind(folio, +mm[1]).first();
+    if (otra) return json({ error: `Ya existe una cotización con el No. ${folio}.` }, 409);
+    await env.DB.prepare("UPDATE cotizaciones SET folio=?, actualizado=? WHERE id=?").bind(folio, ahora(), +mm[1]).run();
+    return json({ ok: true, folio });
+  }
   if ((mm = p.match(/^\/api\/cotizaciones\/(\d+)$/)) && m === "DELETE") {
     await env.DB.prepare("DELETE FROM cotizaciones WHERE id=?").bind(+mm[1]).run();
     return json({ ok: true });
