@@ -4,7 +4,7 @@
 //   cookie propia (en D1 solo se guarda el hash). Secret: RESEND_API_KEY.
 // - /c/<token>: liga pública de una cotización para mandarla por WhatsApp (se marca "vista").
 
-import { CLIENTES, PRODUCTOS, CONCEPTOS, NOTAS, COTIZACIONES } from "./semilla.js";
+import { CLIENTES, PRODUCTOS, CONCEPTOS, NOTAS, COTIZACIONES, LISTA_DIC_2026 } from "./semilla.js";
 
 const COOKIE = "aq_sesion";
 const DIAS_SESION = 30;
@@ -77,7 +77,33 @@ export function calcular(tipo, renglones, ivaTasa) {
 }
 
 // ---------- base ----------
+// Cargas de listas de precios: se aplican una sola vez (marca en meta) y actualizan por código.
+const MARGEN_LISTA = 0.23;
+let listasListas = false;
+async function cargarListas(db) {
+  if (listasListas) return;
+  const clave = "lista-2026-12-04";
+  if (!(await db.prepare("SELECT valor FROM meta WHERE clave=?").bind(clave).first())) {
+    const t = ahora();
+    const ops = [db.prepare("INSERT OR IGNORE INTO meta (clave, valor) VALUES (?, ?)").bind(clave, t)];
+    for (const p of LISTA_DIC_2026) {
+      const precio = Math.round(p.costo * (1 + MARGEN_LISTA));
+      const ex = await db.prepare("SELECT id FROM productos WHERE codigo=? AND tipo='equipo'").bind(p.codigo).first();
+      ops.push(ex
+        ? db.prepare("UPDATE productos SET descripcion=?, unidad='PZA', precio=?, costo=?, actualizado=? WHERE id=?").bind(p.descripcion, precio, p.costo, t, ex.id)
+        : db.prepare("INSERT INTO productos (tipo, codigo, descripcion, unidad, precio, costo, usos, actualizado) VALUES ('equipo',?,?,'PZA',?,?,0,?)").bind(p.codigo, p.descripcion, precio, p.costo, t));
+    }
+    await db.batch(ops);
+  }
+  listasListas = true;
+}
+
 async function preparar(env) {
+  await prepararBase(env);
+  await cargarListas(env.DB);
+}
+
+async function prepararBase(env) {
   const db = env.DB;
   try {
     const m = await db.prepare("SELECT valor FROM meta WHERE clave='sembrado'").first();

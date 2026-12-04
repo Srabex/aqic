@@ -110,3 +110,23 @@ export const COTIZACIONES = [
     notas: ["Pago por adelantado.", "Se envía OCURRE por cobrar.", "Tiempo de envío de 3 a 5 días hábiles."].join("\n"),
   },
 ];
+
+// Lista de Álvaro (WhatsApp, 4 dic 2026): costo sin IVA; precio de venta = costo + 23%.
+export const LISTA_DIC_2026 = [
+  { codigo: "967854505", descripcion: "COMPACTADORA LT6005 11\" HONDA GXR120 3.5HP", costo: 39000 },
+  { codigo: "970703102", descripcion: "COMPACTADORA LT 8005 | 13\" | YANMAR DIÉSEL", costo: 50000 },
+  { codigo: "970755401", descripcion: "PLACA UNIDIRECCIONAL LF85S MOTOR HUSQVARNA (SIN TANQUE DE AGUA)", costo: 13000 },
+  { codigo: "970461604", descripcion: "ALISADORA DUPLA CRT 48-33K (970461604)", costo: 360000 },
+  { codigo: "970461621", descripcion: "ALISADORA DUPLA CRT 48-33K (970461621)", costo: 312000 },
+  { codigo: "967796507", descripcion: "CORTADORA PISO FS400L MOTOR HUSQVARNA 13HP GUARDA P/DISCO 20\"", costo: 29000 },
+  { codigo: "967046102", descripcion: "CORTADORA PISO FS524 24\" BG 20.8HP", costo: 100000 },
+  { codigo: "966916101", descripcion: "PERFORADORA DMS180 110V SIN BOMBA VAC, BROCA MÁX. 6\", 1 VELOCIDAD", costo: 18000 },
+  { codigo: "965173601", descripcion: "PERFORADORA DMS240-US 110V SIN BOMBA VAC, BROCA MÁX. 10\", 2 VELOCIDADES", costo: 30000 },
+  { codigo: "970850301", descripcion: "CORTADORA MANUAL GAS K770II PARA DISCO 14\", PROF. DE CORTE 5\"", costo: 13800 },
+  { codigo: "967348101", descripcion: "CORTADORA K970 PARA DISCO 16\", PROF. DE CORTE 6\"", costo: 23940 },
+  { codigo: "970755004", descripcion: "PULIDORA PG450, 230V, 1PH, 60 HZ", costo: 72000 },
+  { codigo: "970843502", descripcion: "DESBASTADORA PG280S 220V 1PH EZ WIN", costo: 24000 },
+  { codigo: "970462601", descripcion: "ALLANADORA MCT 36-5 MOTOR HUSQVARNA (LONCIN 5HP)", costo: 18000 },
+  { codigo: "967928803", descripcion: "ALLANADORA BG 245 H5 F BC TP", costo: 33000 },
+  { codigo: "970465601", descripcion: "ALLANADORA CT 48, 8HP HONDA GX240 T-HANDLE", costo: 45000 },
+];
