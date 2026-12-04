@@ -52,7 +52,7 @@ Sitio de **AQ Ingeniería y Consultoría** (Ing. Álvaro Quezada A., Chihuahua):
 
 ## Estado
 
-- 3 dic 2026: rama **`obra-locales`** (sin unir a `main`): tarjeta ancha "Locales comerciales · En proceso" arriba de Obras recientes, 3 fotos verticales 3:4 (`public/img/obras/locales-*.webp`), "Construcción: cimentación, estructura de acero y muros de block" (AQ hizo la construcción, dicho por Sebas). **Esperando OK de Álvaro para publicar**: `git merge --ff-only obra-locales` en `main`.
+- 3 dic 2026: rama **`obra-locales`** (sin unir a `main`): tarjeta ancha "Locales comerciales · En proceso" arriba de Obras recientes, 3 fotos verticales 3:4 (`public/img/obras/locales-*.webp`), "Construcción: cimentación, estructura de acero y muros de block" (AQ hizo la construcción, dicho por Sebas). 3 dic (2): en la misma rama, 3 tarjetas anchas más: Colado de pisos industriales (3 horizontales 4:3), Obra civil en parque industrial (4 verticales, demolición → colado; probablemente Trivista) y Nave industrial (3 horizontales). En celular las horizontales muestran solo la primera foto y la de 4 va en 2×2. Fotos en `public/img/obras/colado-*`, `civil-*`, `nave-*`. Regla: la página se actualiza una vez al mes con lo mejor de la parrilla (no cada publicación). **Esperando OK de Álvaro para publicar**: `git merge --ff-only obra-locales` en `main`.
 
 - 2 dic 2026: **Pegar desde Excel** en el cotizador (rama `pegar-excel`, probado en Chrome de escritorio y celular, unido a `main`). Candado: el router ignora cambios de dirección mientras no hay datos cargados.
 

@@ -79,6 +79,9 @@ h3{font-size:22px;font-weight:600}
 .obras .obra-ancha{grid-column:1/-1;position:relative}
 .obra-fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--linea)}
 .obras .obra-fotos img{aspect-ratio:3/4;max-height:460px}
+.obras .obra-fotos.horiz img{aspect-ratio:4/3;max-height:340px}
+.obra-fotos.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){.obra-fotos.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}.obras .obra-fotos.horiz{grid-template-columns:1fr}.obras .obra-fotos.horiz img:not(:first-child){display:none}}
 .obra-etq{position:absolute;left:14px;top:14px;background:var(--naranja);color:#fff;font:600 14px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:3px}
 .obras figcaption b{display:block;color:var(--tinta);font:600 20px/1.2 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase}
 
